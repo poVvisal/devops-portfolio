@@ -224,14 +224,12 @@ export const awsAcademyBadges = [
   },
   {
     name: 'Data Engineering',
-    url: null,
-    issued: 'Oct 13, 2026',
+    url: 'https://www.credly.com/badges/537b5b08-b411-48e7-b631-2cb53e60e660/public_url',
     imgSrc: 'https://images.credly.com/images/727c2754-d727-4e27-a1aa-3de2425ce239/blob',
   },
   {
     name: 'Machine Learning Foundations',
-    url: null,
-    issued: 'Nov 12, 2026',
+    url: 'https://www.credly.com/badges/98c8c434-c2be-439d-b96d-85a2e83cc897/public_url',
     imgSrc: 'https://images.credly.com/images/8a28a66c-151d-4f2d-b021-ca7d3e146437/blob',
   },
 ];
