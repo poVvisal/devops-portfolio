@@ -142,8 +142,85 @@ const PROJECTS_EN = [
     ],
   },
   {
-    id: 'ai-sre-lab',
+    id: 'loan-prediction',
     index: '03',
+    title: 'Loan Approval Predictor: FastAPI & Stacking ML',
+    status: 'Public repo',
+    statusTone: 'success',
+    domain: 'FastAPI · scikit-learn · Vercel · Render',
+    repoUrl: 'https://github.com/poVvisal/loan-approval-predict',
+    liveUrl: 'https://loan-predict.visalpov.cv/',
+    diagramId: 'loan-prediction',
+    summary:
+      'Decoupled ML inference web app pairing a Vite frontend on Vercel with a FastAPI service on Render that serves a 4-model stacking ensemble (Random Forest, Gradient Boosting, Decision Tree, and Logistic Regression meta-classifier).',
+    tags: [
+      'FastAPI',
+      'scikit-learn',
+      'Python',
+      'Pydantic v2',
+      'Vite',
+      'Vercel',
+      'Render',
+      'REST API',
+    ],
+    architecture: {
+      overview:
+        'A static Vite frontend on Vercel polls GET /health to wake the free-tier Render backend from cold starts, then submits applicant features to POST /predict or POST /predict/batch. FastAPI validates payloads with Pydantic v2, enforces per-IP sliding-window rate limits and a 1 MiB body cap, and scores four joblib-serialized scikit-learn pipelines in a single uvicorn worker.',
+      steps: [
+        { code: '01', label: 'Edge UI', detail: 'Vite app on Vercel polls /health during cold starts and formats single or batch requests.' },
+        { code: '02', label: 'Validate', detail: 'FastAPI middleware checks 1 MiB max body size, CORS origins, and per-IP rate limits.' },
+        { code: '03', label: 'Infer', detail: 'Stacking meta-classifier combines Random Forest, Gradient Boosting, and Decision Tree pipelines.' },
+        { code: '04', label: 'Respond', detail: 'API returns approval probability, threshold decision, and X-Request-ID envelope on errors.' },
+      ],
+    },
+    controls: [
+      {
+        title: 'Per-IP sliding-window rate limit',
+        scope: 'FastAPI middleware',
+        enforcement: '60 req / 60s (429)',
+        detail:
+          'Tracks client requests in an in-memory sliding window on /predict endpoints and returns a structured 429 rate_limit_exceeded envelope when exceeded.',
+      },
+      {
+        title: 'Strict payload & schema guards',
+        scope: 'Pydantic v2 + ASGI',
+        enforcement: '413 / 415 / 422',
+        detail:
+          'Rejects bodies over 1 MiB, non-JSON content types, NaN values, unknown fields, and out-of-range inputs before they reach scikit-learn.',
+      },
+      {
+        title: 'Unified JSON error envelope',
+        scope: 'API error handling',
+        enforcement: 'X-Request-ID',
+        detail:
+          'Every non-2xx response returns a consistent JSON structure with error code, path, and request ID without leaking Python tracebacks.',
+      },
+      {
+        title: 'Cold-start health handshake',
+        scope: 'Vercel <-> Render',
+        enforcement: 'GET /health probe',
+        detail:
+          'Frontend polls /health until model_loaded is true so Render free-tier sleep delays are surfaced cleanly instead of failing the first prediction.',
+      },
+    ],
+    tradeoffs: [
+      {
+        id: 'ADR-01',
+        decision: 'Decouple Vite frontend on Vercel from FastAPI backend on Render',
+        why: 'Separates static asset delivery at the edge from Python ML dependencies, keeping deployments independent and free-tier friendly.',
+        tradeoff: 'Requires explicit CORS configuration (ALLOWED_ORIGINS) and handling 30-60s Render free-tier cold starts.',
+      },
+      {
+        id: 'ADR-02',
+        decision: 'Run a single uvicorn worker with preloaded joblib pipelines',
+        why: 'Loading all four scikit-learn pipelines once at startup keeps RAM within 1 GiB free-tier limits on Render and small EC2 instances.',
+        tradeoff: 'Inference throughput is bounded to one process; scaling concurrency requires multiple replicas or workers.',
+      },
+    ],
+  },
+  {
+    id: 'ai-sre-lab',
+    index: '04',
     title: 'AI SRE Triage Agent on K3s',
     status: 'Read-only lab',
     statusTone: 'neutral',
@@ -347,8 +424,85 @@ const PROJECTS_KM = [
     ],
   },
   {
-    id: 'ai-sre-lab',
+    id: 'loan-prediction',
     index: '03',
+    title: 'Loan Approval Predictor៖ FastAPI និង Stacking ML',
+    status: 'កូដសាធារណៈ',
+    statusTone: 'success',
+    domain: 'FastAPI · scikit-learn · Vercel · Render',
+    repoUrl: 'https://github.com/poVvisal/loan-approval-predict',
+    liveUrl: 'https://loan-predict.visalpov.cv/',
+    diagramId: 'loan-prediction',
+    summary:
+      'កម្មវិធីវាយតម្លៃឥណទានដែលបំបែក Frontend (Vite លើ Vercel) និង Backend (FastAPI លើ Render) ដោយប្រើម៉ូដែល Stacking 4 រួមមាន Random Forest, Gradient Boosting, Decision Tree និង Logistic Regression។',
+    tags: [
+      'FastAPI',
+      'scikit-learn',
+      'Python',
+      'Pydantic v2',
+      'Vite',
+      'Vercel',
+      'Render',
+      'REST API',
+    ],
+    architecture: {
+      overview:
+        'Frontend លើ Vercel ហៅ GET /health ដើម្បីដាស់ Backend លើ Render ពីស្ថានភាព Sleep រួចបញ្ជូនទិន្នន័យទៅ POST /predict ឬ POST /predict/batch។ FastAPI ផ្ទៀងផ្ទាត់ទិន្នន័យដោយ Pydantic v2 អនុវត្ត Rate Limit និងកំណត់ទំហំ Body 1 MiB មុននឹងគណនាលទ្ធផលលើ Pipeline ទាំង ៤ ក្នុង Uvicorn Worker តែមួយ។',
+      steps: [
+        { code: '01', label: 'ចំណុចប្រទាក់ Edge', detail: 'កម្មវិធី Vite លើ Vercel ពិនិត្យ /health ពេល Cold Start និងបញ្ជូនសំណើទោល ឬជាបាច់។' },
+        { code: '02', label: 'ការផ្ទៀងផ្ទាត់', detail: 'FastAPI ត្រួតពិនិត្យទំហំ Body អតិបរមា 1 MiB, CORS និងដែនកំណត់សំណើតាម IP។' },
+        { code: '03', label: 'ការទស្សន៍ទាយ', detail: 'Stacking Meta-Classifier រួមបញ្ចូល Random Forest, Gradient Boosting និង Decision Tree។' },
+        { code: '04', label: 'ការឆ្លើយតប', detail: 'API ត្រឡប់ប្រូបាប៊ីលីតេ ការសម្រេចចិត្ត និង X-Request-ID ពេលមានបញ្ហា។' },
+      ],
+    },
+    controls: [
+      {
+        title: 'ការកំណត់អត្រាសំណើតាម IP',
+        scope: 'FastAPI middleware',
+        enforcement: '60 req / 60s (429)',
+        detail:
+          'តាមដានចំនួនសំណើតាម IP លើ Endpoint /predict និងឆ្លើយតប 429 rate_limit_exceeded ពេលលើសកំណត់។',
+      },
+      {
+        title: 'ការការពារទម្រង់ និងទំហំទិន្នន័យ',
+        scope: 'Pydantic v2 + ASGI',
+        enforcement: '413 / 415 / 422',
+        detail:
+          'បដិសេធទិន្នន័យលើស 1 MiB ទម្រង់មិនមែន JSON តម្លៃ NaN និងវាលមិនត្រឹមត្រូវមុនដល់ scikit-learn។',
+      },
+      {
+        title: 'ទម្រង់កំហុស JSON ឯកភាព',
+        scope: 'API error handling',
+        enforcement: 'X-Request-ID',
+        detail:
+          'រាល់ការឆ្លើយតបមិនមែន 2xx ប្រើទម្រង់ JSON ដូចគ្នាដោយមានកូដកំហុស និង Request ID ដោយមិនបង្ហាញ Traceback ទេ។',
+      },
+      {
+        title: 'ការត្រួតពិនិត្យ /health ពេល Cold Start',
+        scope: 'Vercel <-> Render',
+        enforcement: 'GET /health probe',
+        detail:
+          'Frontend ពិនិត្យ /health រហូតដល់ model_loaded ជា true ដើម្បីកុំឱ្យសំណើដំបូងបរាជ័យពេលម៉ាស៊ីន Render កំពុងភ្ញាក់។',
+      },
+    ],
+    tradeoffs: [
+      {
+        id: 'ADR-01',
+        decision: 'បំបែក Vite Frontend លើ Vercel ពី FastAPI Backend លើ Render',
+        why: 'ជួយឱ្យការដាក់ពង្រាយឯកសារ Static ដាច់ពីកញ្ចប់ Python ML និងសមស្របសម្រាប់គម្រោង Free Tier។',
+        tradeoff: 'ត្រូវកំណត់ CORS (ALLOWED_ORIGINS) ច្បាស់លាស់ និងគ្រប់គ្រងរយៈពេលរង់ចាំ 30-60 វិនាទីពេល Render ភ្ញាក់។',
+      },
+      {
+        id: 'ADR-02',
+        decision: 'ប្រើ Uvicorn Worker តែមួយដោយផ្ទុក Joblib Pipeline ជាមុន',
+        why: 'ការផ្ទុក Pipeline ទាំង ៤ តែម្តងពេលចាប់ផ្តើមជួយសន្សំ RAM ក្រោម 1 GiB លើ Render Free Tier ឬ EC2 ខ្នាតតូច។',
+        tradeoff: 'សមត្ថភាពទទួលសំណើព្រមគ្នាត្រូវកំណត់ក្នុង Process តែមួយ ហើយត្រូវបន្ថែម Replica ឬ Worker ពេលពង្រីក។',
+      },
+    ],
+  },
+  {
+    id: 'ai-sre-lab',
+    index: '04',
     title: 'AI SRE Triage Agent លើ K3s',
     status: 'ឡាប Read-Only',
     statusTone: 'neutral',

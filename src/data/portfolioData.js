@@ -13,6 +13,7 @@ const SITE_META_BY_LANG = {
         label: 'Public repos',
         links: [
           { label: 'ExpressHub', href: 'https://github.com/poVvisal/ExpressHub' },
+          { label: 'loan-approval-predict', href: 'https://github.com/poVvisal/loan-approval-predict' },
           { label: 'zero-trust-supply-chain', href: 'https://github.com/poVvisal/zero-trust-supply-chain' },
         ],
       },
@@ -32,6 +33,7 @@ const SITE_META_BY_LANG = {
         label: 'Public repository',
         links: [
           { label: 'ExpressHub', href: 'https://github.com/poVvisal/ExpressHub' },
+          { label: 'loan-approval-predict', href: 'https://github.com/poVvisal/loan-approval-predict' },
           { label: 'zero-trust-supply-chain', href: 'https://github.com/poVvisal/zero-trust-supply-chain' },
         ],
       },

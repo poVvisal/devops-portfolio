@@ -151,22 +151,40 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
             </span>
           </div>
 
-          {project.repoUrl ? (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} ${ui.systems.githubAriaSuffix}`}
-              title={ui.systems.githubTitle}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark text-white border border-dark hover:bg-brand-primary hover:border-brand-primary active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] shrink-0"
-            >
-              <GitHubIcon className="w-5 h-5" />
-            </a>
-          ) : (
-            <span className="font-mono text-xs font-semibold text-ink-subtle px-2.5 py-1 rounded-md bg-light border border-border">
-              {ui.systems.noPublicRepo}
-            </span>
-          )}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} ${ui.systems.liveDemoAriaSuffix}`}
+                className="group inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-md bg-light text-ink border border-border font-mono text-xs font-bold uppercase hover:border-dark hover:bg-white active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] shrink-0"
+              >
+                {ui.systems.liveDemo}
+                <ExternalLink
+                  strokeWidth={2}
+                  className="w-3.5 h-3.5 arrow-nudge-ne"
+                  aria-hidden="true"
+                />
+              </a>
+            )}
+            {project.repoUrl ? (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} ${ui.systems.githubAriaSuffix}`}
+                title={ui.systems.githubTitle}
+                className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark text-white border border-dark hover:bg-brand-primary hover:border-brand-primary active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] shrink-0"
+              >
+                <GitHubIcon className="w-5 h-5" />
+              </a>
+            ) : (
+              <span className="font-mono text-xs font-semibold text-ink-subtle px-2.5 py-1 rounded-md bg-light border border-border">
+                {ui.systems.noPublicRepo}
+              </span>
+            )}
+          </div>
         </div>
 
         <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">

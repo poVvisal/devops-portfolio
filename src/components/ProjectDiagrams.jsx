@@ -422,12 +422,148 @@ export const AiSreDiagram = () => (
   </svg>
 );
 
+export const LoanPredictDiagram = () => (
+  <svg
+    viewBox="0 0 920 245"
+    className="w-full h-auto min-w-[660px]"
+    role="img"
+    aria-label="Loan Approval Predictor diagram showing Vite frontend on Vercel polling health and sending requests through FastAPI guardrails and a 4-model stacking ensemble on Render"
+  >
+    <defs>
+      <pattern id="lp-bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(17,24,39,0.06)" strokeWidth="1" />
+      </pattern>
+      <marker id="lp-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827" />
+      </marker>
+      <marker id="lp-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B04412" />
+      </marker>
+      <marker id="lp-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D" />
+      </marker>
+    </defs>
+
+    <rect width="920" height="245" rx="8" fill="#F8FAFC" />
+    <rect width="920" height="245" rx="8" fill="url(#lp-bp-grid)" />
+
+    <text x="24" y="26" fill="#4B5563" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
+      EDGE FRONTEND (VERCEL)
+    </text>
+    <text x="268" y="26" fill="#B04412" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
+      FASTAPI SERVICE (RENDER · 1 WORKER)
+    </text>
+    <text x="706" y="26" fill="#4B5563" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
+      INFERENCE OUTPUT
+    </text>
+
+    {/* Render Backend Boundary */}
+    <rect
+      x="254"
+      y="38"
+      width="420"
+      height="188"
+      rx="8"
+      fill="#FFFFFF"
+      stroke="#B04412"
+      strokeWidth="1.5"
+      strokeDasharray="6 4"
+    />
+
+    {/* Node 1: Vite Frontend */}
+    <g transform="translate(24, 58)">
+      <rect width="192" height="148" rx="6" fill="#FFFFFF" stroke="#D1D5DB" strokeWidth="1.5" />
+      <text x="96" y="28" textAnchor="middle" fill="#111827" fontSize="12.5" fontWeight="700" fontFamily="'Space Grotesk', sans-serif">
+        Vite Web App
+      </text>
+      <text x="96" y="47" textAnchor="middle" fill="#B04412" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+        loan-predict.visalpov.cv
+      </text>
+      <rect x="16" y="62" width="160" height="26" rx="4" fill="#F8FAFC" stroke="#D1D5DB" strokeWidth="1.25" />
+      <text x="96" y="79" textAnchor="middle" fill="#111827" fontSize="9.5" fontWeight="600" fontFamily="'JetBrains Mono', monospace">
+        GET /health Wake Poll
+      </text>
+      <rect x="16" y="96" width="160" height="26" rx="4" fill="#FFF7ED" stroke="#F97316" strokeWidth="1.25" />
+      <text x="96" y="113" textAnchor="middle" fill="#9A3412" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+        Single + Batch Scoring
+      </text>
+    </g>
+
+    <line x1="216" y1="124" x2="268" y2="124" stroke="#B04412" strokeWidth="1.75" markerEnd="url(#lp-primary)" />
+
+    {/* Node 2: FastAPI Guardrails */}
+    <g transform="translate(274, 58)">
+      <rect width="170" height="122" rx="6" fill="#F8FAFC" stroke="#111827" strokeWidth="1.5" />
+      <text x="85" y="25" textAnchor="middle" fill="#B04412" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+        API GUARDRAILS
+      </text>
+      <text x="85" y="47" textAnchor="middle" fill="#111827" fontSize="12.5" fontWeight="700" fontFamily="'Space Grotesk', sans-serif">
+        FastAPI + Pydantic
+      </text>
+      <text x="85" y="67" textAnchor="middle" fill="#4B5563" fontSize="9.5" fontFamily="'JetBrains Mono', monospace">
+        60 req/min · 1 MiB Cap
+      </text>
+      <rect x="15" y="80" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#D1D5DB" strokeWidth="1.25" />
+      <text x="85" y="97" textAnchor="middle" fill="#111827" fontSize="9" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+        CORS + X-Request-ID
+      </text>
+    </g>
+
+    <line x1="444" y1="119" x2="476" y2="119" stroke="#111827" strokeWidth="1.75" markerEnd="url(#lp-ink)" />
+
+    {/* Node 3: Stacking Ensemble */}
+    <g transform="translate(482, 58)">
+      <rect width="174" height="122" rx="6" fill="#F97316" stroke="#B04412" strokeWidth="1.5" />
+      <text x="87" y="25" textAnchor="middle" fill="#111827" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+        STACKING ENSEMBLE
+      </text>
+      <text x="87" y="47" textAnchor="middle" fill="#111827" fontSize="12.5" fontWeight="700" fontFamily="'Space Grotesk', sans-serif">
+        4 Joblib Pipelines
+      </text>
+      <text x="87" y="67" textAnchor="middle" fill="#111827" fontSize="9.5" fontWeight="600" fontFamily="'JetBrains Mono', monospace">
+        RF + GB + DT -&gt; LogReg
+      </text>
+      <rect x="15" y="80" width="144" height="26" rx="4" fill="#FFFFFF" stroke="#111827" strokeWidth="1.25" />
+      <text x="87" y="97" textAnchor="middle" fill="#111827" fontSize="9" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+        98.13% Acc · 0.9987 AUC
+      </text>
+    </g>
+
+    <text x="464" y="207" textAnchor="middle" fill="#B04412" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+      PRELOADED AT STARTUP · FITS 1 GIB FREE-TIER MEMORY
+    </text>
+
+    <line x1="656" y1="119" x2="696" y2="119" stroke="#15803D" strokeWidth="1.75" markerEnd="url(#lp-success)" />
+
+    {/* Node 4: Response & Error Envelope */}
+    <g transform="translate(702, 58)">
+      <rect width="194" height="148" rx="6" fill="#DCFCE7" stroke="#16A34A" strokeWidth="1.5" />
+      <text x="97" y="29" textAnchor="middle" fill="#14532D" fontSize="12.5" fontWeight="700" fontFamily="'Space Grotesk', sans-serif">
+        JSON Response
+      </text>
+      <text x="97" y="48" textAnchor="middle" fill="#111827" fontSize="9.5" fontFamily="'JetBrains Mono', monospace">
+        POST /predict &amp; /batch
+      </text>
+      <rect x="16" y="64" width="162" height="28" rx="4" fill="#FFFFFF" stroke="#16A34A" strokeWidth="1.25" />
+      <text x="97" y="82" textAnchor="middle" fill="#111827" fontSize="9.5" fontWeight="600" fontFamily="'JetBrains Mono', monospace">
+        Decision + Probability
+      </text>
+      <rect x="16" y="102" width="162" height="30" rx="4" fill="#111827" stroke="#111827" />
+      <text x="97" y="121" textAnchor="middle" fill="#FFFFFF" fontSize="9.2" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+        422 / 429 Error Envelope
+      </text>
+    </g>
+  </svg>
+);
+
 export function ProjectDiagram({ diagramId }) {
   switch (diagramId) {
     case 'expresshub':
       return <ExpressHubDiagram />;
     case 'supply-chain':
       return <SupplyChainDiagram />;
+    case 'loan-prediction':
+      return <LoanPredictDiagram />;
     case 'ai-sre':
       return <AiSreDiagram />;
     default:

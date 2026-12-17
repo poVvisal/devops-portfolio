@@ -30,6 +30,8 @@ export const UI_STRINGS = {
       noPublicRepo: 'No public repo',
       githubAriaSuffix: 'on GitHub',
       githubTitle: 'GitHub repository',
+      liveDemo: 'Live test',
+      liveDemoAriaSuffix: 'live test',
       tabs: {
         architecture: 'Architecture',
         controls: 'Controls',
@@ -120,6 +122,8 @@ export const UI_STRINGS = {
       noPublicRepo: 'មិនមានកូដសាធារណៈ',
       githubAriaSuffix: 'លើ GitHub',
       githubTitle: 'ឃ្លាំងកូដ GitHub',
+      liveDemo: 'សាកល្បងផ្ទាល់',
+      liveDemoAriaSuffix: 'សាកល្បងផ្ទាល់',
       tabs: {
         architecture: 'ស្ថាបត្យកម្ម',
         controls: 'ការគ្រប់គ្រងសុវត្ថិភាព',
