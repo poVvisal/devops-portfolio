@@ -97,35 +97,56 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                {awsAcademyBadges.map((badge) => (
-                  <a
-                    key={badge.name}
-                    href={badge.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group p-3.5 rounded-lg bg-light border border-border hover:border-brand-primary hover:bg-white active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] flex flex-col items-center text-center gap-2.5"
-                  >
-                    <ImageWithSkeleton
-                      src={badge.imgSrc}
-                      alt={`AWS Academy ${badge.name} badge`}
-                      wrapperClassName="w-16 h-16 rounded-md outline outline-1 outline-[oklch(0_0_0/0.1)]"
-                      imgClassName="w-16 h-16 object-contain"
-                      skeletonTone="light"
-                    />
-                    <span className="font-display text-sm font-bold text-ink">
-                      {badge.name}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-brand-primary group-hover:text-ink">
-                      {ui.about.verify}
-                      <ExternalLink
-                        strokeWidth={2}
-                        className="w-3 h-3 arrow-nudge-ne"
-                        aria-hidden="true"
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+                {awsAcademyBadges.map((badge) => {
+                  const content = (
+                    <>
+                      <ImageWithSkeleton
+                        src={badge.imgSrc}
+                        alt={`AWS Academy ${badge.name} badge`}
+                        wrapperClassName="w-16 h-16 rounded-md outline outline-1 outline-[oklch(0_0_0/0.1)]"
+                        imgClassName="w-16 h-16 object-contain"
+                        skeletonTone="light"
                       />
-                    </span>
-                  </a>
-                ))}
+                      <span className="font-display text-sm font-bold text-ink">
+                        {badge.name}
+                      </span>
+                      {badge.url ? (
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-brand-primary group-hover:text-ink">
+                          {ui.about.verify}
+                          <ExternalLink
+                            strokeWidth={2}
+                            className="w-3 h-3 arrow-nudge-ne"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      ) : badge.issued ? (
+                        <span className="font-mono text-xs font-semibold text-ink-subtle">
+                          {badge.issued}
+                        </span>
+                      ) : null}
+                    </>
+                  );
+
+                  return badge.url ? (
+                    <a
+                      key={badge.name}
+                      href={badge.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group p-3.5 rounded-lg bg-light border border-border hover:border-brand-primary hover:bg-white active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] flex flex-col items-center text-center gap-2.5"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div
+                      key={badge.name}
+                      className="p-3.5 rounded-lg bg-light border border-border flex flex-col items-center text-center gap-2.5"
+                    >
+                      {content}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
