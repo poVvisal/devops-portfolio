@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
-import { contactInfo, siteMeta } from '../data/portfolioData';
+import { contactInfo } from '../data/portfolioData';
 
 const NAV_ITEMS = [
   { id: 'systems', label: 'Systems', href: '#systems' },
@@ -61,9 +61,13 @@ export default function NavBar() {
           className="inline-flex items-center gap-3 group"
           aria-label="Pov Visal home"
         >
-          <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-brand-primary text-white font-mono text-xs font-bold tracking-wider shadow-xs group-hover:bg-brand-primary-hover group-active:scale-[0.96] transition-[transform,background-color] duration-150 ease-[var(--ease-out)]">
-            {siteMeta.brandCode}
-          </span>
+          <img
+            src="/favicon.svg"
+            alt=""
+            width="32"
+            height="32"
+            className="w-8 h-8 rounded-md shrink-0 outline outline-1 outline-[oklch(0_0_0/0.1)] group-active:scale-[0.96] transition-transform duration-150 ease-[var(--ease-out)]"
+          />
           <span className="font-mono text-sm font-semibold text-ink tracking-tight">
             pov.visal<span className="text-brand-primary">/devops</span>
           </span>
