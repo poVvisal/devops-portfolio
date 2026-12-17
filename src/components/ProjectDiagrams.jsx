@@ -13,7 +13,7 @@ export const ExpressHubDiagram = () => (
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827" />
       </marker>
       <marker id="eh-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4511B" />
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B04412" />
       </marker>
     </defs>
 
@@ -23,7 +23,7 @@ export const ExpressHubDiagram = () => (
     <text x="24" y="26" fill="#4B5563" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
       DEVSECOPS PIPELINE
     </text>
-    <text x="394" y="26" fill="#C4511B" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
+    <text x="394" y="26" fill="#B04412" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
       AWS CLOUD &amp; IAC STATE
     </text>
     <text x="720" y="26" fill="#4B5563" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
@@ -38,7 +38,7 @@ export const ExpressHubDiagram = () => (
       height="188"
       rx="8"
       fill="#FFFFFF"
-      stroke="#C4511B"
+      stroke="#B04412"
       strokeWidth="1.5"
       strokeDasharray="6 4"
     />
@@ -52,7 +52,7 @@ export const ExpressHubDiagram = () => (
       <text x="72" y="48" textAnchor="middle" fill="#4B5563" fontSize="9.5" fontFamily="'JetBrains Mono', monospace">
         Main Push Trigger
       </text>
-      <text x="72" y="66" textAnchor="middle" fill="#C4511B" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+      <text x="72" y="66" textAnchor="middle" fill="#B04412" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
         DockerHub + Deploy
       </text>
     </g>
@@ -61,7 +61,7 @@ export const ExpressHubDiagram = () => (
 
     {/* Node 2: SonarQube + Trivy */}
     <g transform="translate(202, 62)">
-      <rect width="152" height="82" rx="6" fill="#F97316" stroke="#C4511B" strokeWidth="1.5" />
+      <rect width="152" height="82" rx="6" fill="#F97316" stroke="#B04412" strokeWidth="1.5" />
       <text x="76" y="25" textAnchor="middle" fill="#111827" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
         QUALITY &amp; SEC GATE
       </text>
@@ -73,7 +73,7 @@ export const ExpressHubDiagram = () => (
       </text>
     </g>
 
-    <line x1="354" y1="103" x2="392" y2="103" stroke="#C4511B" strokeWidth="1.75" markerEnd="url(#eh-primary)" />
+    <line x1="354" y1="103" x2="392" y2="103" stroke="#B04412" strokeWidth="1.75" markerEnd="url(#eh-primary)" />
 
     {/* Node 3: Terraform IaC */}
     <g transform="translate(398, 54)">
@@ -84,7 +84,7 @@ export const ExpressHubDiagram = () => (
       <text x="64" y="45" textAnchor="middle" fill="#4B5563" fontSize="9.5" fontFamily="'JetBrains Mono', monospace">
         Scoped IAM
       </text>
-      <text x="64" y="60" textAnchor="middle" fill="#C4511B" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+      <text x="64" y="60" textAnchor="middle" fill="#B04412" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
         Modular VPC / SG
       </text>
     </g>
@@ -105,8 +105,8 @@ export const ExpressHubDiagram = () => (
 
     {/* Node 4: AWS EC2 */}
     <g transform="translate(556, 54)">
-      <rect width="118" height="156" rx="6" fill="#FFFFFF" stroke="#C4511B" strokeWidth="1.75" />
-      <text x="59" y="26" textAnchor="middle" fill="#C4511B" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+      <rect width="118" height="156" rx="6" fill="#FFFFFF" stroke="#B04412" strokeWidth="1.75" />
+      <text x="59" y="26" textAnchor="middle" fill="#B04412" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
         AWS EC2
       </text>
       <text x="59" y="47" textAnchor="middle" fill="#111827" fontSize="12" fontWeight="700" fontFamily="'Space Grotesk', sans-serif">
@@ -175,7 +175,7 @@ export const SupplyChainDiagram = () => (
     <text x="24" y="26" fill="#4B5563" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
       CI BUILD &amp; VULNERABILITY GATE
     </text>
-    <text x="526" y="26" fill="#C4511B" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
+    <text x="526" y="26" fill="#B04412" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
       K3S ADMISSION BOUNDARY
     </text>
 
@@ -186,7 +186,7 @@ export const SupplyChainDiagram = () => (
       height="188"
       rx="8"
       fill="#FFFFFF"
-      stroke="#C4511B"
+      stroke="#B04412"
       strokeWidth="1.5"
       strokeDasharray="6 4"
     />
@@ -200,7 +200,7 @@ export const SupplyChainDiagram = () => (
       <text x="68" y="47" textAnchor="middle" fill="#4B5563" fontSize="9.5" fontFamily="'JetBrains Mono', monospace">
         Docker Build
       </text>
-      <text x="68" y="62" textAnchor="middle" fill="#C4511B" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+      <text x="68" y="62" textAnchor="middle" fill="#B04412" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
         Digest Pinning
       </text>
     </g>
@@ -209,7 +209,7 @@ export const SupplyChainDiagram = () => (
 
     {/* Node 2: Trivy */}
     <g transform="translate(199, 59)">
-      <rect width="146" height="88" rx="6" fill="#F97316" stroke="#C4511B" strokeWidth="1.5" />
+      <rect width="146" height="88" rx="6" fill="#F97316" stroke="#B04412" strokeWidth="1.5" />
       <text x="73" y="24" textAnchor="middle" fill="#111827" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
         SECURITY GATE
       </text>
@@ -313,7 +313,7 @@ export const AiSreDiagram = () => (
     <text x="24" y="26" fill="#4B5563" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
       K3S LAB SIGNALS
     </text>
-    <text x="266" y="26" fill="#C4511B" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
+    <text x="266" y="26" fill="#B04412" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
       READ-ONLY RBAC DIAGNOSTICS BOUNDARY
     </text>
     <text x="706" y="26" fill="#4B5563" fontSize="10" fontWeight="700" fontFamily="'JetBrains Mono', monospace" letterSpacing="1.2">
@@ -327,7 +327,7 @@ export const AiSreDiagram = () => (
       height="188"
       rx="8"
       fill="#FFFFFF"
-      stroke="#C4511B"
+      stroke="#B04412"
       strokeWidth="1.5"
       strokeDasharray="6 4"
     />
@@ -360,7 +360,7 @@ export const AiSreDiagram = () => (
     {/* Node 2: Python Watcher */}
     <g transform="translate(272, 66)">
       <rect width="168" height="112" rx="6" fill="#F8FAFC" stroke="#111827" strokeWidth="1.5" />
-      <text x="84" y="25" textAnchor="middle" fill="#C4511B" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+      <text x="84" y="25" textAnchor="middle" fill="#B04412" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
         WATCHER AGENT
       </text>
       <text x="84" y="47" textAnchor="middle" fill="#111827" fontSize="12.5" fontWeight="700" fontFamily="'Space Grotesk', sans-serif">
@@ -379,7 +379,7 @@ export const AiSreDiagram = () => (
 
     {/* Node 3: LLM Triage */}
     <g transform="translate(482, 66)">
-      <rect width="172" height="112" rx="6" fill="#F97316" stroke="#C4511B" strokeWidth="1.5" />
+      <rect width="172" height="112" rx="6" fill="#F97316" stroke="#B04412" strokeWidth="1.5" />
       <text x="86" y="25" textAnchor="middle" fill="#111827" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
         LLM TRIAGE
       </text>
@@ -395,7 +395,7 @@ export const AiSreDiagram = () => (
       </text>
     </g>
 
-    <text x="463" y="207" textAnchor="middle" fill="#C4511B" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
+    <text x="463" y="207" textAnchor="middle" fill="#B04412" fontSize="9.5" fontWeight="700" fontFamily="'JetBrains Mono', monospace">
       GUARDRAIL: ZERO CREATE / PATCH / DELETE PERMISSIONS
     </text>
 

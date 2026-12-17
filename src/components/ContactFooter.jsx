@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import { Check, Copy, ExternalLink, FileText, Mail, MapPin } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
-import { contactInfo, siteMeta } from '../data/portfolioData';
+import { contactInfo, getSiteMeta } from '../data/portfolioData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getUi } from '../data/uiStrings';
 
 export default function ContactFooter() {
+  const { lang } = useLanguage();
+  const ui = getUi(lang);
+  const siteMeta = getSiteMeta(lang);
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -22,27 +27,22 @@ export default function ContactFooter() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
           <div className="space-y-3 max-w-2xl">
             <span className="inline-block px-3 py-1 rounded-md bg-brand-accent text-ink font-mono text-xs font-bold uppercase tracking-wider">
-              05 / Contact
+              {ui.contact.kicker}
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Direct contact
+              {ui.contact.heading}
             </h2>
             <p className="text-base text-border font-medium leading-relaxed">
-              Reach out directly by email or open my GitHub, LinkedIn, and resume below.
+              {ui.contact.lead}
             </p>
           </div>
 
           <div className="industrial-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Primary email block */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-light text-ink border border-border font-mono text-xs font-semibold tracking-wide">
-                <span className="w-2 h-2 shrink-0 rounded-full bg-status-success" aria-hidden="true" />
-                {siteMeta.availability}
-              </div>
-
               <div className="space-y-1">
                 <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand-primary">
-                  Primary email
+                  {ui.contact.primaryEmail}
                 </p>
                 <p className="font-mono text-xl sm:text-2xl font-bold text-ink break-all">
                   {contactInfo.email}
@@ -69,7 +69,7 @@ export default function ContactFooter() {
                       className={`w-4 h-4 absolute icon-morph ${copied ? 'icon-morph-in' : 'icon-morph-out'}`}
                     />
                   </span>
-                  <span>{copied ? 'Copied' : 'Copy email'}</span>
+                  <span>{copied ? ui.contact.copied : ui.contact.copyEmail}</span>
                 </button>
 
                 <a
@@ -77,16 +77,16 @@ export default function ContactFooter() {
                   className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-md bg-brand-primary text-white border border-brand-primary font-mono text-xs font-bold uppercase tracking-wide hover:bg-brand-primary-hover hover:border-brand-primary-hover active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-out"
                 >
                   <Mail strokeWidth={2} className="w-4 h-4" aria-hidden="true" />
-                  Open mail
+                  {ui.contact.openMail}
                 </a>
                 <span className="sr-only" aria-live="polite">
-                  {copied ? 'Email address copied to clipboard.' : ''}
+                  {copied ? ui.contact.copiedSr : ''}
                 </span>
               </div>
 
               <p className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted pt-1">
                 <MapPin strokeWidth={1.75} className="w-4 h-4 text-brand-primary shrink-0" aria-hidden="true" />
-                {contactInfo.location}
+                {contactInfo.location[lang] || contactInfo.location.en}
               </p>
             </div>
 
@@ -140,7 +140,7 @@ export default function ContactFooter() {
               >
                 <span className="inline-flex items-center gap-2.5 font-display font-bold text-ink">
                   <FileText strokeWidth={2} className="w-4 h-4 text-brand-primary" aria-hidden="true" />
-                  Resume PDF
+                  {ui.contact.resumePdf}
                 </span>
                 <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-ink-muted group-hover:text-brand-primary">
                   /resume.pdf
@@ -163,25 +163,25 @@ export default function ContactFooter() {
               {siteMeta.name}
             </p>
             <p className="font-mono text-xs text-[#9CA3AF]">
-              © 2026 {siteMeta.name}. Cloud Infrastructure and DevOps Portfolio.
+              {ui.contact.copyright}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 font-mono text-xs font-semibold">
             <a href="#systems" className="text-border hover:text-brand-accent transition-colors">
-              Systems
+              {ui.nav.systems}
             </a>
             <a href="#stack" className="text-border hover:text-brand-accent transition-colors">
-              Stack
+              {ui.nav.stack}
             </a>
             <a href="#about" className="text-border hover:text-brand-accent transition-colors">
-              About
+              {ui.nav.about}
             </a>
             <a href="#experience" className="text-border hover:text-brand-accent transition-colors">
-              Experience
+              {ui.nav.experience}
             </a>
             <a href="#top" className="text-brand-accent hover:text-white transition-colors">
-              Top ↑
+              {ui.contact.top}
             </a>
           </div>
         </div>

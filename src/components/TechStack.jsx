@@ -21,7 +21,9 @@ import {
   Terminal,
   Workflow,
 } from 'lucide-react';
-import { techStackDomains } from '../data/portfolioData';
+import { getTechStackDomains } from '../data/portfolioData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getUi } from '../data/uiStrings';
 import { useInViewOnce } from '../hooks/useInViewOnce';
 
 const ICON_MAP = {
@@ -51,19 +53,22 @@ const ICON_MAP = {
 const STAGGER_DELAYS = ['', 'reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3'];
 
 export default function TechStack() {
+  const { lang } = useLanguage();
+  const ui = getUi(lang);
+  const techStackDomains = getTechStackDomains(lang);
   const [gridRef, visible] = useInViewOnce();
   return (
     <section id="stack" className="zigzag-subtle border-b border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
         <div className="space-y-3 max-w-2xl">
           <span className="inline-block px-3 py-1 rounded-md bg-dark text-brand-accent font-mono text-xs font-bold uppercase tracking-wider">
-            02 / Stack
+            {ui.stack.kicker}
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-            Core tools and environments
+            {ui.stack.heading}
           </h2>
           <p className="text-base text-ink-muted font-medium leading-relaxed">
-            Tools I use across AWS provisioning, Linux hosts, K3s labs, and automated build gates.
+            {ui.stack.lead}
           </p>
         </div>
 
@@ -84,7 +89,7 @@ export default function TechStack() {
                       </span>
                       <div>
                         <p className="font-mono text-xs font-bold uppercase text-brand-primary">
-                          Domain {domain.code}
+                          {ui.stack.domainPrefix} {domain.code}
                         </p>
                         <h3 className="font-display text-xl font-bold text-ink">
                           {domain.category}
@@ -92,7 +97,7 @@ export default function TechStack() {
                       </div>
                     </div>
                     <span className="px-2.5 py-1 rounded-md bg-light border border-border font-mono text-xs font-bold text-ink-muted tabular-nums">
-                      {domain.tools.length} tools
+                      {domain.tools.length} {ui.stack.toolsUnit}
                     </span>
                   </div>
                   <p className="text-sm text-ink-muted leading-relaxed">

@@ -1,96 +1,203 @@
-export const siteMeta = {
-  brandCode: 'PVS',
-  name: 'Pov Visal',
-  role: 'Cloud Infrastructure & DevOps Engineer',
-  availability: 'Available early 2027 · Junior Cloud & DevOps · Remote & SEA',
-  heroLead:
-    'I build AWS environments in Terraform and enforce container security from CI builds through K3s admission.',
-  specs: [
-    { label: 'Location', value: 'Phnom Penh, Cambodia (UTC+7)' },
-    { label: 'Education', value: 'AUPP · B.S. Digital Infrastructure (2027)' },
-    { label: 'Primary track', value: 'AWS · Terraform · K3s · DevSecOps' },
+const SITE_META_BY_LANG = {
+  en: {
+    brandCode: 'PVS',
+    name: 'Pov Visal',
+    role: 'Cloud Infrastructure & DevOps Engineer',
+    heroLead:
+      'I build AWS environments in Terraform and enforce container security from CI builds through K3s admission.',
+    specs: [
+      { label: 'Location', value: 'Phnom Penh, Cambodia (UTC+7)' },
+      { label: 'Education', value: 'AUPP · B.S. Digital Infrastructure (2027)' },
+      { label: 'Primary track', value: 'AWS · Terraform · K3s · DevSecOps' },
+      {
+        label: 'Public repos',
+        links: [
+          { label: 'ExpressHub', href: 'https://github.com/poVvisal/ExpressHub' },
+          { label: 'zero-trust-supply-chain', href: 'https://github.com/poVvisal/zero-trust-supply-chain' },
+        ],
+      },
+    ],
+  },
+  km: {
+    brandCode: 'PVS',
+    name: 'ពៅ វិសាល',
+    role: 'ហេដ្ឋារចនាសម្ព័ន្ធឌីជីថល',
+    heroLead:
+      'ខ្ញុំសាងសង់បរិស្ថាន AWS ដោយប្រើ Terraform និងពង្រឹងសុវត្ថិភាព Container ចាប់ពីដំណាក់កាល CI រហូតដល់ការត្រួតពិនិត្យចូល Cluster K3s។',
+    specs: [
+      { label: 'មកពី', value: 'ភ្នំពេញ, កម្ពុជា (UTC+7)' },
+      { label: 'ការសិក្សា', value: 'បរិញ្ញាបត្រហេដ្ឋារចនាសម្ព័ន្ធឌីជីថល' },
+      { label: 'ជំនាញស្នូល', value: 'AWS · Terraform · K3s · DevSecOps' },
+      {
+        label: 'Public repository',
+        links: [
+          { label: 'ExpressHub', href: 'https://github.com/poVvisal/ExpressHub' },
+          { label: 'zero-trust-supply-chain', href: 'https://github.com/poVvisal/zero-trust-supply-chain' },
+        ],
+      },
+    ],
+  },
+};
+
+export function getSiteMeta(lang) {
+  return SITE_META_BY_LANG[lang] || SITE_META_BY_LANG.en;
+}
+
+const TECH_STACK_BY_LANG = {
+  en: [
     {
-      label: 'Public repos',
-      links: [
-        { label: 'ExpressHub', href: 'https://github.com/poVvisal/ExpressHub' },
-        { label: 'zero-trust-supply-chain', href: 'https://github.com/poVvisal/zero-trust-supply-chain' },
+      id: 'cloud-networking',
+      code: '01',
+      category: 'Cloud & Networking',
+      iconKey: 'cloud',
+      summary: 'AWS VPC and compute setup on Ubuntu and CentOS hosts behind NGINX.',
+      tools: [
+        { name: 'AWS (EC2, S3, IAM, VPC, DynamoDB)', icon: 'cloud' },
+        { name: 'Linux (Ubuntu / CentOS)', icon: 'terminal' },
+        { name: 'NGINX', icon: 'server' },
+        { name: 'TCP/IP', icon: 'network' },
+        { name: 'DNS / DHCP', icon: 'globe' },
+      ],
+    },
+    {
+      id: 'iac-containers',
+      code: '02',
+      category: 'IaC & Containers',
+      iconKey: 'layers',
+      summary: 'Terraform modules for cloud resources alongside Docker and K3s workloads.',
+      tools: [
+        { name: 'Terraform', icon: 'blocks' },
+        { name: 'Docker', icon: 'box' },
+        { name: 'Kubernetes (K3s)', icon: 'cpu' },
+        { name: 'Helm', icon: 'package' },
+      ],
+    },
+    {
+      id: 'cicd-security',
+      code: '03',
+      category: 'CI/CD & Security',
+      iconKey: 'shield',
+      summary: 'Jenkins and GitHub Actions pipelines backed by Trivy scans and Prometheus alerts.',
+      tools: [
+        { name: 'GitHub Actions', icon: 'gitBranch' },
+        { name: 'Jenkins', icon: 'workflow' },
+        { name: 'Kyverno', icon: 'shieldCheck' },
+        { name: 'Trivy', icon: 'scanSearch' },
+        { name: 'SonarQube', icon: 'checkCircle' },
+        { name: 'Prometheus', icon: 'activity' },
+        { name: 'Grafana', icon: 'barChart' },
+      ],
+    },
+    {
+      id: 'languages-data',
+      code: '04',
+      category: 'Languages & Data',
+      iconKey: 'code',
+      summary: 'Operations scripting in Python and Bash alongside PostgreSQL.',
+      tools: [
+        { name: 'Python', icon: 'code' },
+        { name: 'Bash', icon: 'terminal' },
+        { name: 'Go', icon: 'code' },
+        { name: 'JavaScript', icon: 'braces' },
+        { name: 'PostgreSQL', icon: 'database' },
+      ],
+    },
+  ],
+  km: [
+    {
+      id: 'cloud-networking',
+      code: '01',
+      category: 'Cloud និងបណ្តាញ',
+      iconKey: 'cloud',
+      summary: 'ការរៀបចំ AWS VPC និងម៉ាស៊ីន Compute លើ Ubuntu និង CentOS នៅពីក្រោយ NGINX។',
+      tools: [
+        { name: 'AWS (EC2, S3, IAM, VPC, DynamoDB)', icon: 'cloud' },
+        { name: 'Linux (Ubuntu / CentOS)', icon: 'terminal' },
+        { name: 'NGINX', icon: 'server' },
+        { name: 'TCP/IP', icon: 'network' },
+        { name: 'DNS / DHCP', icon: 'globe' },
+      ],
+    },
+    {
+      id: 'iac-containers',
+      code: '02',
+      category: 'IaC និង Container',
+      iconKey: 'layers',
+      summary: 'ម៉ូឌុល Terraform សម្រាប់ធនធាន Cloud រួមជាមួយការដំណើរការ Docker និង K3s។',
+      tools: [
+        { name: 'Terraform', icon: 'blocks' },
+        { name: 'Docker', icon: 'box' },
+        { name: 'Kubernetes (K3s)', icon: 'cpu' },
+        { name: 'Helm', icon: 'package' },
+      ],
+    },
+    {
+      id: 'cicd-security',
+      code: '03',
+      category: 'CI/CD និងសុវត្ថិភាព',
+      iconKey: 'shield',
+      summary: 'Pipeline ក្នុង Jenkins និង GitHub Actions ភ្ជាប់ជាមួយការស្កេន Trivy និងការជូនដំណឹង Prometheus។',
+      tools: [
+        { name: 'GitHub Actions', icon: 'gitBranch' },
+        { name: 'Jenkins', icon: 'workflow' },
+        { name: 'Kyverno', icon: 'shieldCheck' },
+        { name: 'Trivy', icon: 'scanSearch' },
+        { name: 'SonarQube', icon: 'checkCircle' },
+        { name: 'Prometheus', icon: 'activity' },
+        { name: 'Grafana', icon: 'barChart' },
+      ],
+    },
+    {
+      id: 'languages-data',
+      code: '04',
+      category: 'ភាសាកម្មវិធី និងទិន្នន័យ',
+      iconKey: 'code',
+      summary: 'ការសរសេរស្គ្រីបប្រតិបត្តិការដោយ Python និង Bash រួមជាមួយ PostgreSQL។',
+      tools: [
+        { name: 'Python', icon: 'code' },
+        { name: 'Bash', icon: 'terminal' },
+        { name: 'Go', icon: 'code' },
+        { name: 'JavaScript', icon: 'braces' },
+        { name: 'PostgreSQL', icon: 'database' },
       ],
     },
   ],
 };
 
-export const techStackDomains = [
-  {
-    id: 'cloud-networking',
-    code: '01',
-    category: 'Cloud & Networking',
-    iconKey: 'cloud',
-    summary: 'AWS VPC and compute setup on Ubuntu and CentOS hosts behind NGINX.',
-    tools: [
-      { name: 'AWS (EC2, S3, IAM, VPC, DynamoDB)', icon: 'cloud' },
-      { name: 'Linux (Ubuntu / CentOS)', icon: 'terminal' },
-      { name: 'NGINX', icon: 'server' },
-      { name: 'TCP/IP', icon: 'network' },
-      { name: 'DNS / DHCP', icon: 'globe' },
-    ],
-  },
-  {
-    id: 'iac-containers',
-    code: '02',
-    category: 'IaC & Containers',
-    iconKey: 'layers',
-    summary: 'Terraform modules for cloud resources alongside Docker and K3s workloads.',
-    tools: [
-      { name: 'Terraform', icon: 'blocks' },
-      { name: 'Docker', icon: 'box' },
-      { name: 'Kubernetes (K3s)', icon: 'cpu' },
-      { name: 'Helm', icon: 'package' },
-    ],
-  },
-  {
-    id: 'cicd-security',
-    code: '03',
-    category: 'CI/CD & Security',
-    iconKey: 'shield',
-    summary: 'Jenkins and GitHub Actions pipelines backed by Trivy scans and Prometheus alerts.',
-    tools: [
-      { name: 'GitHub Actions', icon: 'gitBranch' },
-      { name: 'Jenkins', icon: 'workflow' },
-      { name: 'Kyverno', icon: 'shieldCheck' },
-      { name: 'Trivy', icon: 'scanSearch' },
-      { name: 'SonarQube', icon: 'checkCircle' },
-      { name: 'Prometheus', icon: 'activity' },
-      { name: 'Grafana', icon: 'barChart' },
-    ],
-  },
-  {
-    id: 'languages-data',
-    code: '04',
-    category: 'Languages & Data',
-    iconKey: 'code',
-    summary: 'Operations scripting in Python and Bash alongside PostgreSQL.',
-    tools: [
-      { name: 'Python', icon: 'code' },
-      { name: 'Bash', icon: 'terminal' },
-      { name: 'Go', icon: 'code' },
-      { name: 'JavaScript', icon: 'braces' },
-      { name: 'PostgreSQL', icon: 'database' },
-    ],
-  },
-];
+export function getTechStackDomains(lang) {
+  return TECH_STACK_BY_LANG[lang] || TECH_STACK_BY_LANG.en;
+}
 
-export const aboutProfile = {
-  paragraphs: [
-    'I am in my final year of a B.S. in Digital Infrastructure at the American University of Phnom Penh, majoring in Cloud Infrastructure.',
-    'Most of my work starts from a blank Linux host or an empty AWS account. I write the Terraform modules and lock down IAM and container policies. Each system records its tradeoffs so another engineer can reproduce the setup without guessing.',
-  ],
-  education: {
-    institution: 'American University of Phnom Penh (AUPP)',
-    degree: 'B.S. in Digital Infrastructure (Cloud Infrastructure Major)',
-    graduation: 'Expected early 2027',
-    coursework: ['Cloud Architecture', 'Linux Administration', 'Networking', 'Cybersecurity'],
+const ABOUT_BY_LANG = {
+  en: {
+    paragraphs: [
+      'I am in my final year of a B.S. in Digital Infrastructure at the American University of Phnom Penh, majoring in Cloud Infrastructure.',
+      'Most of my work starts from a blank Linux host or an empty AWS account. I write the Terraform modules and lock down IAM and container policies. Each system records its tradeoffs so another engineer can reproduce the setup without guessing.',
+    ],
+    education: {
+      institution: 'American University of Phnom Penh (AUPP)',
+      degree: 'B.S. in Digital Infrastructure (Cloud Infrastructure Major)',
+      graduation: 'Expected early 2027',
+      coursework: ['Cloud Architecture', 'Linux Administration', 'Networking', 'Cybersecurity'],
+    },
+  },
+  km: {
+    paragraphs: [
+      'ខ្ញុំជានិស្សិតឆ្នាំចុងក្រោយថ្នាក់បរិញ្ញាបត្រ Digital Infrastructure ជំនាញ Cloud Infrastructure នៅសាកលវិទ្យាល័យអាមេរិកាំងភ្នំពេញ (AUPP)។',
+      'ការងារភាគច្រើនរបស់ខ្ញុំចាប់ផ្តើមពីម៉ាស៊ីន Linux ទទេ ឬគណនី AWS ថ្មី។ ខ្ញុំសរសេរម៉ូឌុល Terraform និងរឹតបន្តឹងគោលការណ៍ IAM និង Container។ ប្រព័ន្ធនីមួយៗមានកំណត់ត្រាចំណុចពិចារណាច្បាស់លាស់ ដើម្បីឱ្យវិស្វករផ្សេងអាចដំឡើងឡើងវិញបានដោយមិនបាច់ស្មាន។',
+    ],
+    education: {
+      institution: 'សាកលវិទ្យាល័យអាមេរិកាំងភ្នំពេញ (AUPP)',
+      degree: 'បរិញ្ញាបត្រ Digital Infrastructure (ជំនាញ Cloud Infrastructure)',
+      graduation: 'រំពឹងបញ្ចប់ដើមឆ្នាំ 2027',
+      coursework: ['ស្ថាបត្យកម្ម Cloud', 'ការគ្រប់គ្រងប្រព័ន្ធ Linux', 'បណ្តាញកុំព្យូទ័រ', 'សុវត្ថិភាពសាយប័រ'],
+    },
   },
 };
+
+export function getAboutProfile(lang) {
+  return ABOUT_BY_LANG[lang] || ABOUT_BY_LANG.en;
+}
 
 export const awsAcademyBadges = [
   {
@@ -115,44 +222,95 @@ export const awsAcademyBadges = [
   },
 ];
 
-export const additionalCoursework = [
-  { id: 'coursera-devops', label: 'Coursera: Intro to DevOps & CI/CD', meta: 'Coursework' },
-  { id: 'cisco-netacad', label: 'Cisco NetAcad: Network Essentials', meta: 'Coursework' },
-  { id: 'unipreneurcamp', label: 'UnipreneurCamp 2', meta: 'Oct 2025' },
-  { id: 'partner2connect', label: 'Partner2Connect National Roundtable', meta: 'ITU & MPTC · Jul 2024' },
-];
-
-export const primaryExperience = {
-  role: 'ICT Intern',
-  organization: 'One Fraternity',
-  period: 'May 2026 - August 2026',
-  badge: 'Technical Internship',
-  summary:
-    'Worked with the ICT engineering team and the Delivery Function to gather operational requirements. Documented process flow diagrams and built reporting dashboards on the company production system.',
-  highlights: [
-    'Requirements gathering',
-    'Process flow diagrams',
-    'Reporting dashboards',
-    'Production system',
+const COURSEWORK_BY_LANG = {
+  en: [
+    { id: 'coursera-devops', label: 'Coursera: Intro to DevOps & CI/CD', meta: 'Coursework' },
+    { id: 'cisco-netacad', label: 'Cisco NetAcad: Network Essentials', meta: 'Coursework' },
+    { id: 'unipreneurcamp', label: 'UnipreneurCamp 2', meta: 'Oct 2025' },
+    { id: 'partner2connect', label: 'Partner2Connect National Roundtable', meta: 'ITU & MPTC · Jul 2024' },
+  ],
+  km: [
+    { id: 'coursera-devops', label: 'Coursera: Intro to DevOps & CI/CD', meta: 'វគ្គសិក្សា' },
+    { id: 'cisco-netacad', label: 'Cisco NetAcad: Network Essentials', meta: 'វគ្គសិក្សា' },
+    { id: 'unipreneurcamp', label: 'UnipreneurCamp 2', meta: 'តុលា 2025' },
+    { id: 'partner2connect', label: 'Partner2Connect National Roundtable', meta: 'ITU & MPTC · កក្កដា 2024' },
   ],
 };
 
-export const earlierRoles = [
-  {
-    id: 'urban-forage',
-    role: 'Food Tour Guide',
-    organization: 'Urban Forage',
-    period: '2023 - Present',
-    summary: 'Lead live food tours in Phnom Penh for international visitors.',
+export function getAdditionalCoursework(lang) {
+  return COURSEWORK_BY_LANG[lang] || COURSEWORK_BY_LANG.en;
+}
+
+const EXPERIENCE_BY_LANG = {
+  en: {
+    primary: {
+      role: 'ICT Intern',
+      organization: 'One Fraternity',
+      period: 'May 2026 - August 2026',
+      badge: 'Technical Internship',
+      summary:
+        'Worked with the ICT engineering team and the Delivery Function to gather operational requirements. Documented process flow diagrams and built reporting dashboards on the company production system.',
+      highlights: [
+        'Requirements gathering',
+        'Process flow diagrams',
+        'Reporting dashboards',
+        'Production system',
+      ],
+    },
+    earlier: [
+      {
+        id: 'urban-forage',
+        role: 'Food Tour Guide',
+        organization: 'Urban Forage',
+        period: '2023 - Present',
+        summary: 'Lead live food tours in Phnom Penh for international visitors.',
+      },
+      {
+        id: 'phum-yerng',
+        role: 'English Tutor',
+        organization: 'Phum Yerng Education Center',
+        period: '2022 - 2023',
+        summary: 'Taught English grammar and speaking to a class of 30 high school students.',
+      },
+    ],
   },
-  {
-    id: 'phum-yerng',
-    role: 'English Tutor',
-    organization: 'Phum Yerng Education Center',
-    period: '2022 - 2023',
-    summary: 'Taught English grammar and speaking to a class of 30 high school students.',
+  km: {
+    primary: {
+      role: 'អ្នកហាត់ការ ICT',
+      organization: 'One Fraternity',
+      period: 'ឧសភា 2026 - សីហា 2026',
+      badge: 'កម្មសិក្សាបច្ចេកទេស',
+      summary:
+        'ធ្វើការជាមួយក្រុមវិស្វករ ICT និងផ្នែក Delivery Function ដើម្បីប្រមូលតម្រូវការប្រតិបត្តិការ។ រៀបចំឯកសារដ្យាក្រាមលំហូរការងារ និងសាងសង់ផ្ទាំងរបាយការណ៍លើប្រព័ន្ធផលិតកម្មរបស់ក្រុមហ៊ុន។',
+      highlights: [
+        'ការប្រមូលតម្រូវការ',
+        'ដ្យាក្រាមលំហូរការងារ',
+        'ផ្ទាំងរបាយការណ៍',
+        'ប្រព័ន្ធផលិតកម្ម',
+      ],
+    },
+    earlier: [
+      {
+        id: 'urban-forage',
+        role: 'មគ្គុទ្ទេសក៍ទេសចរណ៍ម្ហូបអាហារ',
+        organization: 'Urban Forage',
+        period: '2023 - បច្ចុប្បន្ន',
+        summary: 'ដឹកនាំដំណើរទេសចរណ៍ម្ហូបអាហារនៅភ្នំពេញសម្រាប់ភ្ញៀវអន្តរជាតិ។',
+      },
+      {
+        id: 'phum-yerng',
+        role: 'គ្រូបង្រៀនភាសាអង់គ្លេស',
+        organization: 'Phum Yerng Education Center',
+        period: '2022 - 2023',
+        summary: 'បង្រៀនវេយ្យាករណ៍ និងការនិយាយភាសាអង់គ្លេសដល់សិស្សវិទ្យាល័យ 30 នាក់។',
+      },
+    ],
   },
-];
+};
+
+export function getExperience(lang) {
+  return EXPERIENCE_BY_LANG[lang] || EXPERIENCE_BY_LANG.en;
+}
 
 export const contactInfo = {
   email: 'P.visal6927@gmail.com',
@@ -160,5 +318,8 @@ export const contactInfo = {
   githubUrl: 'https://github.com/poVvisal',
   linkedinUrl: 'https://www.linkedin.com/in/visal-pov-891444296/',
   resumeUrl: '/resume.pdf',
-  location: 'Phnom Penh, Cambodia · Open to Remote & SEA',
+  location: {
+    en: 'Phnom Penh, Cambodia · Open to Remote & SEA',
+    km: 'ភ្នំពេញ, កម្ពុជា · បើកទទួលការងារពីចម្ងាយ និងអាស៊ីអាគ្នេយ៍',
+  },
 };

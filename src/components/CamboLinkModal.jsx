@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
-import { camboLinkCaseStudy } from '../data/cambolink';
+import { getCamboLinkCaseStudy } from '../data/cambolink';
 import ImageWithSkeleton from './ImageWithSkeleton';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getUi } from '../data/uiStrings';
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
 export default function CamboLinkModal({ open, onClose }) {
+  const { lang } = useLanguage();
+  const ui = getUi(lang);
+  const camboLinkCaseStudy = getCamboLinkCaseStudy(lang);
   const [screenIndex, setScreenIndex] = useState(0);
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -90,7 +95,7 @@ export default function CamboLinkModal({ open, onClose }) {
         <div className="p-4 sm:p-6 bg-white border-b border-border flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <span className="inline-block px-2 py-0.5 rounded-md bg-[#FFF7ED] text-[#9A3412] border border-[#FDBA74] font-mono text-xs font-bold uppercase">
-              Selected UX case study
+              {ui.modal.badge}
             </span>
             <h2
               id="cambolink-modal-title"
@@ -121,7 +126,7 @@ export default function CamboLinkModal({ open, onClose }) {
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              aria-label="Close case study"
+              aria-label={ui.modal.closeAria}
               className="inline-flex items-center gap-1 min-h-[44px] px-3.5 py-2 rounded-md bg-dark text-white border border-dark font-mono text-xs font-bold uppercase hover:bg-brand-primary hover:border-brand-primary active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-out cursor-pointer"
             >
               <X strokeWidth={2} className="w-4 h-4" aria-hidden="true" />
@@ -150,13 +155,13 @@ export default function CamboLinkModal({ open, onClose }) {
           <div className="rounded-lg bg-white border border-border p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-xs font-bold uppercase text-brand-primary tabular-nums">
-                Exported Figma screens ({String(screenIndex + 1).padStart(2, '0')} / {String(screens.length).padStart(2, '0')})
+                {ui.modal.screensHeading} ({String(screenIndex + 1).padStart(2, '0')} / {String(screens.length).padStart(2, '0')})
               </p>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={prevScreen}
-                  aria-label="Previous screen"
+                  aria-label={ui.modal.prevScreen}
                   className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light border border-border hover:border-dark hover:bg-white active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-out cursor-pointer"
                 >
                   <ChevronLeft strokeWidth={2} className="w-4 h-4 -translate-x-[0.5px]" aria-hidden="true" />
@@ -164,7 +169,7 @@ export default function CamboLinkModal({ open, onClose }) {
                 <button
                   type="button"
                   onClick={nextScreen}
-                  aria-label="Next screen"
+                  aria-label={ui.modal.nextScreen}
                   className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light border border-border hover:border-dark hover:bg-white active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-out cursor-pointer"
                 >
                   <ChevronRight strokeWidth={2} className="w-4 h-4 translate-x-[0.5px]" aria-hidden="true" />

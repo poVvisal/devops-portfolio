@@ -1,4 +1,4 @@
-export const DEVOPS_PROJECTS = [
+const PROJECTS_EN = [
   {
     id: 'expresshub',
     index: '01',
@@ -203,16 +203,244 @@ export const DEVOPS_PROJECTS = [
   },
 ];
 
-export const SUB_SYSTEMS = [
+const PROJECTS_KM = [
   {
-    id: 'lemme-grab-dat',
-    badge: 'Sub-system · Browser extension',
-    meta: 'Chrome · Edge · Firefox (140+) · Manifest V3',
-    title: 'lemme-grab-dat: Telegram WebK Media Downloader',
+    id: 'expresshub',
+    index: '01',
+    title: 'ExpressHub៖ ប្រព័ន្ធ DevSecOps និង Terraform',
+    status: 'កូដសាធារណៈ',
+    statusTone: 'success',
+    domain: 'AWS · Terraform · Jenkins · Observability',
+    repoUrl: 'https://github.com/poVvisal/ExpressHub',
+    diagramId: 'expresshub',
     summary:
-      'Chrome, Edge, and Firefox extension for downloading restricted and unrestricted media on Telegram WebK via the media viewer, right-click menu, or batch selection.',
-    repoUrl: 'https://github.com/poVvisal/lemme-grab-dat',
-    releasesUrl: 'https://github.com/poVvisal/lemme-grab-dat/releases/latest',
-    tags: ['Manifest V3', 'Chrome / Edge', 'Firefox', 'Telegram WebK', 'GitHub Releases'],
+      'ប្រព័ន្ធដាក់ពង្រាយលើ AWS ដោយប្រើ Terraform ជាម៉ូឌុល ការរក្សាទុក S3 Remote State ជាមួយ DynamoDB Lock ការត្រួតពិនិត្យគុណភាពក្នុង Jenkins និងការតាមដានដោយ Prometheus/Grafana។',
+    tags: [
+      'Terraform',
+      'AWS EC2',
+      'S3 & DynamoDB',
+      'Jenkins',
+      'SonarQube',
+      'Trivy',
+      'Prometheus',
+      'Grafana',
+    ],
+    architecture: {
+      overview:
+        'ការ Push ទៅ main នឹងចាប់ផ្តើម Jenkins ដោយស្វ័យប្រវត្តិ។ Pipeline ដំណើរការ SonarQube និងស្កេនដោយ Trivy មុននឹងផ្ញើ Image ទៅ DockerHub។ Terraform បង្កើត VPC, Security Groups, IAM Roles មានដែនកំណត់ និងម៉ាស៊ីន EC2 ដោយប្រើ S3 Remote State ដែលមាន DynamoDB Lock។ បន្ទាប់ពីដាក់ពង្រាយ ការត្រួតពិនិត្យ SSH និង HTTP បញ្ជាក់ថា Container ដំណើរការល្អ ខណៈ Prometheus ប្រមូលទិន្នន័យបង្ហាញលើ Grafana។',
+      steps: [
+        { code: '01', label: 'ការត្រួតពិនិត្យ CI', detail: 'Jenkins ដំណើរការ SonarQube និងស្កេនដោយ Trivy ពេល Push ទៅ main។' },
+        { code: '02', label: 'ការបង្កើតហេដ្ឋារចនាសម្ព័ន្ធ', detail: 'Terraform កំណត់រចនាសម្ព័ន្ធ VPC, Security Groups, IAM Roles និងម៉ាស៊ីន EC2។' },
+        { code: '03', label: 'ការដាក់ពង្រាយ', detail: 'ដាក់ពង្រាយ Docker Container លើម៉ាស៊ីន EC2 ជាមួយការត្រួតពិនិត្យ SSH និង HTTP ស្វ័យប្រវត្តិ។' },
+        { code: '04', label: 'ការតាមដាន', detail: 'Prometheus ប្រមូលទិន្នន័យម៉ាស៊ីន និងសេវាកម្មបង្ហាញលើផ្ទាំង Grafana។' },
+      ],
+    },
+    controls: [
+      {
+        title: 'S3 Remote State និង DynamoDB Lock',
+        scope: 'Terraform backend',
+        enforcement: 'អនុវត្តម្តងមួយ',
+        detail:
+          'ឯកសារ State ត្រូវបានរក្សាទុកក្នុង S3 ជំនួសឱ្យម៉ាស៊ីនផ្ទាល់ខ្លួន។ DynamoDB ចាក់សោរាល់ពេល Apply ដើម្បីការពារការដំណើរការព្រមគ្នាដែលធ្វើឱ្យខូច State។',
+      },
+      {
+        title: 'ការស្កេនមុនផ្ញើទៅ Registry',
+        scope: 'Jenkins CI/CD',
+        enforcement: 'រារាំងការ Push',
+        detail:
+          'SonarQube ពិនិត្យគុណភាពកូដ ហើយ Trivy ស្កេនឯកសារកូដ និង Container Image។ Build ដែលមិនឆ្លងកាត់នឹងត្រូវបញ្ឈប់មុនផ្ញើទៅ DockerHub។',
+      },
+      {
+        title: 'ព្រំដែនបណ្តាញ និង IAM ក្នុង IaC',
+        scope: 'AWS VPC & IAM',
+        enforcement: 'គ្រប់គ្រងដោយកូដ',
+        detail:
+          'ច្បាប់ Security Group និងសិទ្ធិ IAM ដែលមានដែនកំណត់ត្រូវបានសរសេរក្នុងម៉ូឌុល Terraform ជំនួសឱ្យការចុចកែដៃក្នុង AWS Console។',
+      },
+      {
+        title: 'ការផ្ទៀងផ្ទាត់ក្រោយដាក់ពង្រាយ',
+        scope: 'EC2 runtime',
+        enforcement: 'ត្រួតពិនិត្យស្វ័យប្រវត្តិ',
+        detail:
+          'រាល់ការដាក់ពង្រាយត្រូវពិនិត្យ SSH និង HTTP លើ Container ផ្ទាល់។ បន្ទាប់មក Prometheus និង Grafana តាមដានស្ថានភាពម៉ាស៊ីន និងពេលដំណើរការ។',
+      },
+    ],
+    tradeoffs: [
+      {
+        id: 'ADR-01',
+        decision: 'រក្សាទុក Terraform State ក្នុង S3 ជាមួយ DynamoDB Lock',
+        why: 'ឯកសារ State ក្នុងម៉ាស៊ីនផ្ទាល់ខ្លួនងាយមានបញ្ហាពេលប្រើម៉ាស៊ីនច្រើន និងអាចសរសេរជាន់គ្នា។ Remote State ធ្វើឱ្យការផ្លាស់ប្តូរមានស្ថិរភាពគ្រប់ម៉ាស៊ីន។',
+        tradeoff: 'ត្រូវបង្កើត S3 Bucket និងតារាង DynamoDB ជាមុនសិន មុននឹងដំណើរការ Stack មេ។',
+      },
+      {
+        id: 'ADR-02',
+        decision: 'រារាំងការ Push ទៅ DockerHub ដោយ SonarQube និង Trivy',
+        why: 'Build ដែលមានបញ្ហានឹងបរាជ័យភ្លាមក្នុង Jenkins ជំនួសឱ្យការធ្លាក់ចូល Registry ឬម៉ាស៊ីន EC2។',
+        tradeoff: 'ពេល Build យូរជាងមុន ហើយត្រូវថែទាំម៉ាស៊ីន SonarQube មួយទៀតជាប់ជាមួយ Jenkins។',
+      },
+      {
+        id: 'ADR-03',
+        decision: 'ដំណើរការ Docker លើម៉ាស៊ីន EC2 ជំនួស EKS',
+        why: 'ការបង្កើត VPC និង EC2 ផ្ទាល់ជួយសន្សំថ្លៃ AWS សម្រាប់ឡាប និងហ្វឹកហាត់ការងារ Linux និង Docker Host ផ្ទាល់។',
+        tradeoff: 'មិនមានការរៀបចំ Pod ឡើងវិញដោយស្វ័យប្រវត្តិដូច Kubernetes ឬ GitOps ពីដើមមកទេ។',
+      },
+    ],
+  },
+  {
+    id: 'supply-chain-gate',
+    index: '02',
+    title: 'Zero-Trust Supply Chain Gate',
+    status: 'កូដសាធារណៈ',
+    statusTone: 'success',
+    domain: 'K3s · Kyverno · Trivy · Admission Control',
+    repoUrl: 'https://github.com/poVvisal/zero-trust-supply-chain',
+    diagramId: 'supply-chain',
+    summary:
+      'ការស្កេនរកចន្លោះប្រហោង CVE ពេល Build និងច្បាប់ K3s Admission ដើម្បីរារាំង Image ដែលគ្មានហត្ថលេខា ប្រើ Tag :latest ឬមាន CVE កម្រិតខ្ពស់មុនពេល Kubernetes បើក Pod។',
+    tags: ['K3s', 'Kyverno', 'Trivy', 'GitHub Actions', 'Docker'],
+    architecture: {
+      overview:
+        'ការត្រួតពិនិត្យពេល Build និងពេលចូល Cluster ដំណើរការដាច់ដោយឡែកពីគ្នា។ GitHub Actions បង្កើត Docker Image ដោយភ្ជាប់ Digest ថេរ ហើយបញ្ឈប់ Workflow ប្រសិនបើ Trivy រកឃើញ CVE កម្រិត High ឬ Critical។ ក្នុង K3s Cluster, Kyverno ពិនិត្យ Pod Manifest គ្រប់អស់នៅ API Server ដើម្បីកុំឱ្យការប្រើ kubectl apply ដោយដៃរំលងគោលការណ៍បាន។',
+      steps: [
+        { code: '01', label: 'ការ Build', detail: 'GitHub Actions បង្កើត Docker Image និងកត់ត្រា Digest ដែលមិនអាចកែប្រែបាន។' },
+        { code: '02', label: 'ការស្កេន', detail: 'Trivy ស្កេនឯកសារកូដ និងស្រទាប់ Image រក CVE កម្រិត High ឬ Critical។' },
+        { code: '03', label: 'ការផ្សព្វផ្សាយ', detail: 'ឯកសារ OCI ដែលឆ្លងកាត់ការស្កេនត្រូវបានផ្ញើទៅ Container Registry។' },
+        { code: '04', label: 'ការអនុញ្ញាតចូល', detail: 'Kyverno ClusterPolicies ពិនិត្យ Image Digest និងច្បាប់ Non-Root នៅ K3s API Server។' },
+      ],
+    },
+    controls: [
+      {
+        title: 'ការត្រួតពិនិត្យចូលនៅ API Server',
+        scope: 'K3s + Kyverno',
+        enforcement: 'បដិសេធពេល Apply',
+        detail:
+          'Kyverno រារាំង Pod ដែលប្រើ Tag :latest, សិទ្ធិ Root ឬ Image មិនទាន់ផ្ទៀងផ្ទាត់ មុនពេល kube-scheduler បែងចែក Node។',
+      },
+      {
+        title: 'ការស្កេនរកចន្លោះប្រហោងក្នុង CI',
+        scope: 'GitHub Actions + Trivy',
+        enforcement: 'បញ្ឈប់ Workflow',
+        detail:
+          'Trivy ស្កេនទាំងកូដប្រភព និងស្រទាប់ Container ពេល Push។ CVE កម្រិត High ឬ Critical ណាមួយនឹងបញ្ឈប់ការផ្ញើ Image។',
+      },
+      {
+        title: 'ការដាក់ពង្រាយដោយ Digest ថេរ',
+        scope: 'OCI registry',
+        enforcement: 'ឯកសារយោងថេរ',
+        detail:
+          'Manifest យោងតាម Cryptographic Digest ជំនួស Tag ដែលអាចផ្លាស់ប្តូរបាន ដើម្បីធានាថា K3s ទាញយក Image ដដែលដែលបានស្កេនក្នុង CI។',
+      },
+    ],
+    tradeoffs: [
+      {
+        id: 'ADR-01',
+        decision: 'ជ្រើសរើស Kyverno លើ K3s ជំនួស OPA Gatekeeper',
+        why: 'ច្បាប់ Kyverno សរសេរជា Kubernetes YAML ធម្មតា មិនចាំបាច់ប្រើ Rego ទេ។ K3s ក៏ប្រើ RAM តិចសម្រាប់ Control Plane លើម៉ាស៊ីនតែមួយ។',
+        tradeoff: 'ច្បាប់ស្មុគស្មាញក្រៅពី Kubernetes មានភាពបត់បែនតិចជាង Rego ក្នុង OPA។',
+      },
+      {
+        id: 'ADR-02',
+        decision: 'អនុវត្តច្បាប់ទាំងក្នុង CI និងនៅ Cluster Admission',
+        why: 'Trivy រកឃើញ Image មានបញ្ហាលឿនពេល Build ចំណែក Kyverno ដំណើរការដាច់ដោយឡែកពី CI ដើម្បីការពារការប្រើ kubectl apply ដោយដៃ។',
+        tradeoff: 'ការកែប្រែគោលការណ៍ត្រូវធ្វើបច្ចុប្បន្នភាពទាំងក្នុង Workflow និង ClusterPolicy Manifest។',
+      },
+    ],
+  },
+  {
+    id: 'ai-sre-lab',
+    index: '03',
+    title: 'AI SRE Triage Agent លើ K3s',
+    status: 'ឡាប Read-Only',
+    statusTone: 'neutral',
+    domain: 'K3s · Python · RBAC · Incident Triage',
+    repoUrl: null,
+    diagramId: 'ai-sre',
+    summary:
+      'ឡាបវិភាគបញ្ហា K3s សរសេរដោយ Python។ កម្មវិធីតាមដានបែប Read-Only ចាប់យកបញ្ហា CrashLoopBackOff, OOMKilled និង Probe មិនដំណើរការ រួចទាញយក Log មានកំណត់ និងសង្ខេបរបាយការណ៍វិភាគសម្រាប់វិស្វករពិនិត្យ។',
+    tags: ['K3s', 'Kubernetes', 'Python', 'RBAC', 'LLM Triage'],
+    architecture: {
+      overview:
+        'កម្មវិធី Python ភ្ជាប់ទៅ K3s Sandbox តាម ServiceAccount ដែលមានសិទ្ធិត្រឹម get, list និង watch ប៉ុណ្ណោះ។ ពេល Pod មានបញ្ហា ស្គ្រីបទាញយក Event ថ្មីៗ និង Log ខ្លីៗ រួចបញ្ជូនទៅ LLM ដើម្បីបង្ហាញមូលហេតុដែលអាចកើតមាន និងពាក្យបញ្ជា kubectl សម្រាប់វិស្វករត្រួតពិនិត្យ។',
+      steps: [
+        { code: '01', label: 'ការតាមដាន', detail: 'កម្មវិធី Python តាមដានបញ្ហា CrashLoopBackOff, OOMKilled និង Probe បរាជ័យ។' },
+        { code: '02', label: 'ការប្រមូលទិន្នន័យ', detail: 'ស្គ្រីបទាញយក Pod Spec, Event ថ្មីៗ និង Log ខ្លីមានកំណត់របស់ Container។' },
+        { code: '03', label: 'ការវិភាគបញ្ហា', detail: 'ទិន្នន័យបញ្ហាត្រូវបញ្ជូនទៅ Prompt មានរចនាសម្ព័ន្ធ ដើម្បីសង្ខេបមូលហេតុដែលអាចកើតមាន។' },
+        { code: '04', label: 'ការពិនិត្យដោយវិស្វករ', detail: 'បង្ហាញរបាយការណ៍វិភាគបែប Read-Only ជាមួយពាក្យបញ្ជា kubectl សម្រាប់ពិនិត្យដៃ។' },
+      ],
+    },
+    controls: [
+      {
+        title: 'សិទ្ធិ RBAC បែប Read-Only តឹងរ៉ឹង',
+        scope: 'K3s ServiceAccount',
+        enforcement: 'ត្រឹម get / list / watch',
+        detail:
+          'កម្មវិធីតាមដានគ្មានសិទ្ធិ create, patch ឬ delete លើ Pod, Deployment ឬការកំណត់ Cluster ទេ។',
+      },
+      {
+        title: 'ការកែតម្រូវដោយវិស្វករផ្ទាល់',
+        scope: 'Triage output',
+        enforcement: 'មិនកែដោយស្វ័យប្រវត្តិ',
+        detail:
+          'ឧបករណ៍បង្ហាញតែការសន្និដ្ឋានមូលហេតុ និងពាក្យបញ្ជាត្រួតពិនិត្យប៉ុណ្ណោះ។ វិស្វករជាអ្នកផ្ទៀងផ្ទាត់ និងកែដោយផ្ទាល់។',
+      },
+      {
+        title: 'ការទាញ Log តាមព្រឹត្តិការណ៍បញ្ហា',
+        scope: 'Local K3s sandbox',
+        enforcement: 'ទិន្នន័យមានកំណត់',
+        detail:
+          'ទាញយក Log និង Event តែពេលមានបញ្ហាកើតឡើងក្នុង Cluster ឡាបដាច់ដោយឡែក មិនប៉ះពាល់ប្រព័ន្ធ Production ទេ។',
+      },
+    ],
+    tradeoffs: [
+      {
+        id: 'ADR-01',
+        decision: 'កំណត់ឱ្យ Agent ប្រើបានតែ Read-Only',
+        why: 'ការឱ្យ LLM កែប្រែ Cluster ដោយផ្អែកលើ Log មិនពេញលេញមានហានិភ័យខ្ពស់។ ការវិភាគបែប Read-Only ជួយស្វែងរកបញ្ហាលឿនដោយសុវត្ថិភាព។',
+        tradeoff: 'វិស្វករនៅតែត្រូវផ្ទៀងផ្ទាត់ការវិភាគ និងកែ Manifest ឬដែនកំណត់ Memory ដោយដៃ។',
+      },
+      {
+        id: 'ADR-02',
+        decision: 'សាកល្បងលំហាត់បញ្ហាលើ K3s មួយ Node',
+        why: 'K3s ផ្តល់ API និង RBAC ស្តង់ដារ Kubernetes ដោយប្រើធនធានតិច ធ្វើឱ្យការសាកល្បង CrashLoopBackOff និង OOM ងាយស្រួលធ្វើម្តងទៀតលើម៉ាស៊ីនតែមួយ។',
+        tradeoff: 'ឡាបមួយ Node មិនអាចសាកល្បងបញ្ហាបណ្តាញឆ្លង Zone ឬ Cloud Load Balancer បានទេ។',
+      },
+    ],
   },
 ];
+
+export function getDevopsProjects(lang) {
+  return lang === 'km' ? PROJECTS_KM : PROJECTS_EN;
+}
+
+const SUB_SYSTEMS_BY_LANG = {
+  en: [
+    {
+      id: 'lemme-grab-dat',
+      badge: 'Sub-system · Browser extension',
+      meta: 'Chrome · Edge · Firefox (140+) · Manifest V3',
+      title: 'lemme-grab-dat: Telegram WebK Media Downloader',
+      summary:
+        'Chrome, Edge, and Firefox extension for downloading restricted and unrestricted media on Telegram WebK via the media viewer, right-click menu, or batch selection.',
+      repoUrl: 'https://github.com/poVvisal/lemme-grab-dat',
+      releasesUrl: 'https://github.com/poVvisal/lemme-grab-dat/releases/latest',
+      tags: ['Manifest V3', 'Chrome / Edge', 'Firefox', 'Telegram WebK', 'GitHub Releases'],
+    },
+  ],
+  km: [
+    {
+      id: 'lemme-grab-dat',
+      badge: 'ប្រព័ន្ធរង · ផ្នែកបន្ថែម Browser',
+      meta: 'Chrome · Edge · Firefox (140+) · Manifest V3',
+      title: 'lemme-grab-dat៖ កម្មវិធីទាញយកមេឌៀ Telegram WebK',
+      summary:
+        'ផ្នែកបន្ថែមសម្រាប់ Chrome, Edge និង Firefox ដើម្បីទាញយកមេឌៀទាំងមានកំណត់សិទ្ធិ និងធម្មតាលើ Telegram WebK តាមរយៈផ្ទាំងមើលមេឌៀ ម៉ឺនុយចុចកណ្តុរស្តាំ ឬការជ្រើសរើសទាញយកច្រើនដំណាលគ្នា។',
+      repoUrl: 'https://github.com/poVvisal/lemme-grab-dat',
+      releasesUrl: 'https://github.com/poVvisal/lemme-grab-dat/releases/latest',
+      tags: ['Manifest V3', 'Chrome / Edge', 'Firefox', 'Telegram WebK', 'GitHub Releases'],
+    },
+  ],
+};
+
+export function getSubSystems(lang) {
+  return SUB_SYSTEMS_BY_LANG[lang] || SUB_SYSTEMS_BY_LANG.en;
+}

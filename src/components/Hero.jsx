@@ -1,8 +1,13 @@
 import { ArrowDownRight, ExternalLink, FileText, Mail } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
-import { contactInfo, siteMeta } from '../data/portfolioData';
+import { contactInfo, getSiteMeta } from '../data/portfolioData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getUi } from '../data/uiStrings';
 
 export default function Hero() {
+  const { lang } = useLanguage();
+  const ui = getUi(lang);
+  const siteMeta = getSiteMeta(lang);
   return (
     <section id="top" className="zigzag-light border-b border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
@@ -27,7 +32,7 @@ export default function Hero() {
                 href="#systems"
                 className="group inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-md bg-brand-primary text-white border border-brand-primary shadow-sm font-mono text-sm font-bold uppercase tracking-wide hover:bg-brand-primary-hover hover:border-brand-primary-hover active:scale-[0.96] transition-[transform,background-color,border-color,box-shadow] duration-150 ease-out"
               >
-                Read systems
+                {ui.hero.ctaSystems}
                 <ArrowDownRight
                   strokeWidth={2}
                   className="w-4 h-4 arrow-nudge-se"
@@ -41,7 +46,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-md bg-white text-ink border border-border shadow-xs font-mono text-sm font-bold uppercase tracking-wide hover:border-dark hover:bg-light active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-out"
               >
                 <FileText strokeWidth={2} className="w-4 h-4" aria-hidden="true" />
-                Resume PDF
+                {ui.hero.ctaResume}
               </a>
             </div>
 
@@ -82,7 +87,7 @@ export default function Hero() {
             <div className="px-5 py-3 bg-dark border-b border-dark flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-light">
                 <span className="w-2 h-2 rounded-full bg-brand-accent" aria-hidden="true" />
-                Engineer specification
+                {ui.hero.specHeader}
               </span>
               <span className="font-mono text-xs font-bold text-brand-accent tabular-nums">
                 2026 / 2027

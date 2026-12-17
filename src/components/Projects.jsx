@@ -11,16 +11,18 @@ import {
   Scale,
   ShieldCheck,
 } from 'lucide-react';
-import { DEVOPS_PROJECTS, SUB_SYSTEMS } from '../data/projectsData';
-import { camboLinkCaseStudy } from '../data/cambolink';
+import { getDevopsProjects, getSubSystems } from '../data/projectsData';
+import { getCamboLinkCaseStudy } from '../data/cambolink';
 import { ProjectDiagram } from './ProjectDiagrams';
 import { GitHubIcon } from './BrandIcons';
 import { useInViewOnce } from '../hooks/useInViewOnce';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getUi } from '../data/uiStrings';
 
 const TABS = [
-  { id: 'architecture', label: 'Architecture', icon: Layers },
-  { id: 'controls', label: 'Controls', icon: ShieldCheck },
-  { id: 'tradeoffs', label: 'Tradeoffs', icon: Scale },
+  { id: 'architecture', icon: Layers },
+  { id: 'controls', icon: ShieldCheck },
+  { id: 'tradeoffs', icon: Scale },
 ];
 
 function StatusBadge({ status, tone }) {
@@ -44,6 +46,8 @@ function StatusBadge({ status, tone }) {
 }
 
 function ProjectCard({ project, expanded, onToggle, onExpand }) {
+  const { lang } = useLanguage();
+  const ui = getUi(lang);
   const [activeTab, setActiveTab] = useState('architecture');
   const [blueprintRef, blueprintInView] = useInViewOnce({
     threshold: 0.05,
@@ -77,7 +81,7 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
 
   useLayoutEffect(() => {
     updateClipPath();
-  }, [updateClipPath, expanded]);
+  }, [updateClipPath, expanded, lang]);
 
   useEffect(() => {
     const container = tabContainerRef.current;
@@ -99,7 +103,7 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
   useLayoutEffect(() => {
     if (!expanded) return;
     measureActivePanel();
-  }, [expanded, measureActivePanel]);
+  }, [expanded, measureActivePanel, lang]);
 
   useEffect(() => {
     if (!expanded || typeof ResizeObserver === 'undefined') return undefined;
@@ -152,15 +156,15 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Open ${project.title} on GitHub`}
-              title="GitHub repository"
+              aria-label={`${project.title} ${ui.systems.githubAriaSuffix}`}
+              title={ui.systems.githubTitle}
               className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark text-white border border-dark hover:bg-brand-primary hover:border-brand-primary active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] shrink-0"
             >
               <GitHubIcon className="w-5 h-5" />
             </a>
           ) : (
             <span className="font-mono text-xs font-semibold text-ink-subtle px-2.5 py-1 rounded-md bg-light border border-border">
-              No public repo
+              {ui.systems.noPublicRepo}
             </span>
           )}
         </div>
@@ -203,7 +207,7 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
                       className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-md font-mono text-xs font-bold uppercase tracking-wide text-ink-muted hover:text-ink active:scale-[0.96] transition-[transform,color] duration-150 ease-[var(--ease-out)] cursor-pointer"
                     >
                       <Icon strokeWidth={2} className="w-3.5 h-3.5" aria-hidden="true" />
-                      {tab.label}
+                      {ui.systems.tabs[tab.id]}
                     </button>
                   );
                 })}
@@ -225,7 +229,7 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
                       className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-md font-mono text-xs font-bold uppercase tracking-wide text-white"
                     >
                       <Icon strokeWidth={2} className="w-3.5 h-3.5" aria-hidden="true" />
-                      {tab.label}
+                      {ui.systems.tabs[tab.id]}
                     </span>
                   );
                 })}
@@ -238,8 +242,8 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
             onClick={onToggle}
             aria-expanded={expanded}
             aria-controls={panelId}
-            aria-label={expanded ? `Collapse ${project.title}` : `Expand ${project.title}`}
-            title={expanded ? 'Collapse' : 'Expand'}
+            aria-label={expanded ? `${ui.systems.collapseAria} ${project.title}` : `${ui.systems.expandAria} ${project.title}`}
+            title={expanded ? ui.systems.collapseAria : ui.systems.expandAria}
             className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light text-ink border border-border hover:border-dark hover:bg-white active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] cursor-pointer shrink-0"
           >
             <ChevronDown
@@ -295,7 +299,7 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
                   <div className="lg:col-span-5 rounded-lg bg-white border border-border p-4">
                     <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand-primary mb-2">
-                      How it runs
+                      {ui.systems.howItRuns}
                     </p>
                     <p className="text-sm text-ink leading-relaxed">
                       {project.architecture.overview}
@@ -380,13 +384,13 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
                       <div>
                         <p className="font-mono text-xs font-bold uppercase text-[#14532D] mb-1">
-                          Reason
+                          {ui.systems.reason}
                         </p>
                         <p className="text-sm text-ink-muted leading-relaxed">{adr.why}</p>
                       </div>
                       <div>
                         <p className="font-mono text-xs font-bold uppercase text-brand-primary mb-1">
-                          Tradeoff
+                          {ui.systems.tradeoff}
                         </p>
                         <p className="text-sm text-ink-muted leading-relaxed">{adr.tradeoff}</p>
                       </div>
@@ -415,9 +419,15 @@ function ProjectCard({ project, expanded, onToggle, onExpand }) {
 }
 
 export default function Projects({ onOpenCamboLink }) {
-  const [expandedIds, setExpandedIds] = useState(() => new Set([DEVOPS_PROJECTS[0].id]));
+  const { lang } = useLanguage();
+  const ui = getUi(lang);
+  const projects = getDevopsProjects(lang);
+  const subSystems = getSubSystems(lang);
+  const camboLinkCaseStudy = getCamboLinkCaseStudy(lang);
 
-  const allExpanded = expandedIds.size === DEVOPS_PROJECTS.length;
+  const [expandedIds, setExpandedIds] = useState(() => new Set([projects[0].id]));
+
+  const allExpanded = expandedIds.size === projects.length;
 
   const toggleProject = (id) => {
     setExpandedIds((prev) => {
@@ -444,7 +454,7 @@ export default function Projects({ onOpenCamboLink }) {
     if (allExpanded) {
       setExpandedIds(new Set());
     } else {
-      setExpandedIds(new Set(DEVOPS_PROJECTS.map((p) => p.id)));
+      setExpandedIds(new Set(projects.map((p) => p.id)));
     }
   };
 
@@ -457,21 +467,21 @@ export default function Projects({ onOpenCamboLink }) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-3 max-w-2xl">
             <span className="inline-block px-3 py-1 rounded-md bg-brand-accent text-ink font-mono text-xs font-bold uppercase tracking-wider">
-              01 / Systems
+              {ui.systems.kicker}
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Infrastructure and security builds
+              {ui.systems.heading}
             </h2>
             <p className="text-base text-border font-medium leading-relaxed">
-              Public repositories for AWS DevSecOps and K3s admission security, plus a read-only K3s triage lab.
+              {ui.systems.lead}
             </p>
           </div>
 
           <button
             type="button"
             onClick={toggleAll}
-            aria-label={allExpanded ? 'Collapse all projects' : 'Expand all projects'}
-            title={allExpanded ? 'Collapse all' : 'Expand all'}
+            aria-label={allExpanded ? ui.systems.collapseAllAria : ui.systems.expandAllAria}
+            title={allExpanded ? ui.systems.collapseAllAria : ui.systems.expandAllAria}
             className="self-start sm:self-end inline-flex items-center justify-center w-11 h-11 rounded-md bg-white/10 text-brand-accent border border-white/25 hover:bg-white/20 hover:border-white/40 active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] cursor-pointer shrink-0"
           >
             <span className="relative inline-flex w-4 h-4 items-center justify-center" aria-hidden="true">
@@ -488,7 +498,7 @@ export default function Projects({ onOpenCamboLink }) {
         </div>
 
         <div className="space-y-5">
-          {DEVOPS_PROJECTS.map((project) => (
+          {projects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -505,7 +515,7 @@ export default function Projects({ onOpenCamboLink }) {
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2 py-0.5 rounded-md bg-[#FFF7ED] text-[#9A3412] border border-[#FDBA74] font-mono text-[11px] font-bold uppercase">
-                  Selected UX work
+                  {ui.systems.uxBadge}
                 </span>
                 <span className="font-mono text-xs text-ink-subtle">
                   Figma · Mobile UX · WCAG AA
@@ -525,7 +535,7 @@ export default function Projects({ onOpenCamboLink }) {
                 onClick={onOpenCamboLink}
                 className="group inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-md bg-dark text-white border border-dark font-mono text-xs font-bold uppercase hover:bg-brand-primary hover:border-brand-primary active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] cursor-pointer"
               >
-                Open case study
+                {ui.systems.uxOpenCaseStudy}
                 <ArrowUpRight
                   strokeWidth={2}
                   className="w-4 h-4 arrow-nudge-ne"
@@ -548,7 +558,7 @@ export default function Projects({ onOpenCamboLink }) {
             </div>
           </div>
 
-          {SUB_SYSTEMS.map((sub) => (
+          {subSystems.map((sub) => (
             <div
               key={sub.id}
               className="industrial-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
@@ -585,8 +595,8 @@ export default function Projects({ onOpenCamboLink }) {
                   href={sub.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open ${sub.title} on GitHub`}
-                  title="GitHub repository"
+                  aria-label={`${sub.title} ${ui.systems.githubAriaSuffix}`}
+                  title={ui.systems.githubTitle}
                   className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark text-white border border-dark hover:bg-brand-primary hover:border-brand-primary active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] shrink-0"
                 >
                   <GitHubIcon className="w-5 h-5" />
@@ -597,7 +607,7 @@ export default function Projects({ onOpenCamboLink }) {
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-md bg-light text-ink border border-border font-mono text-xs font-bold uppercase hover:border-dark hover:bg-white active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)]"
                 >
-                  Releases
+                  {ui.systems.releases}
                   <ExternalLink
                     strokeWidth={2}
                     className="w-3.5 h-3.5 arrow-nudge-ne"

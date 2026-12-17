@@ -1,16 +1,29 @@
 import { useEffect, useState } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
 import { contactInfo } from '../data/portfolioData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getUi } from '../data/uiStrings';
 
-const NAV_ITEMS = [
-  { id: 'systems', label: 'Systems', href: '#systems' },
-  { id: 'stack', label: 'Stack', href: '#stack' },
-  { id: 'about', label: 'About', href: '#about' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
-];
+const NAV_IDS = ['systems', 'stack', 'about', 'experience', 'contact'];
+
+function LangToggle({ isKm, onToggle, ariaLabel, className = '' }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={ariaLabel}
+      title={ariaLabel}
+      className={`inline-flex items-center justify-center min-h-[40px] min-w-[44px] px-3 rounded-md bg-light text-ink border border-border hover:border-dark hover:bg-white active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] cursor-pointer font-mono text-xs font-bold ${className}`}
+    >
+      {isKm ? 'EN' : 'ខ្មែរ'}
+    </button>
+  );
+}
 
 export default function NavBar() {
+  const { lang, isKm, toggleLang } = useLanguage();
+  const ui = getUi(lang);
+  const NAV_ITEMS = NAV_IDS.map((id) => ({ id, label: ui.nav[id], href: `#${id}` }));
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
 
@@ -25,7 +38,7 @@ export default function NavBar() {
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined;
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
+    const sections = NAV_IDS.map((id) => document.getElementById(id)).filter(Boolean);
     if (sections.length === 0) return undefined;
 
     const visibleRatios = new Map();
@@ -37,11 +50,11 @@ export default function NavBar() {
 
         let bestId = '';
         let bestRatio = 0;
-        for (const item of NAV_ITEMS) {
-          const ratio = visibleRatios.get(item.id) || 0;
+        for (const item of NAV_IDS) {
+          const ratio = visibleRatios.get(item) || 0;
           if (ratio > bestRatio) {
             bestRatio = ratio;
-            bestId = item.id;
+            bestId = item;
           }
         }
         setActiveId(bestId);
@@ -59,7 +72,7 @@ export default function NavBar() {
         <a
           href="#top"
           className="inline-flex items-center gap-3 group"
-          aria-label="Pov Visal home"
+          aria-label={ui.nav.homeAria}
         >
           <img
             src="/favicon.svg"
@@ -69,7 +82,7 @@ export default function NavBar() {
             className="w-8 h-8 rounded-md shrink-0 outline outline-1 outline-[oklch(0_0_0/0.1)] group-active:scale-[0.96] transition-transform duration-150 ease-[var(--ease-out)]"
           />
           <span className="font-mono text-sm font-semibold text-ink tracking-tight">
-            pov.visal<span className="text-brand-primary">/devops</span>
+            visalpov<span className="text-brand-primary">.cv</span>
           </span>
         </a>
 
@@ -104,8 +117,9 @@ export default function NavBar() {
             className="ml-2 inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-md bg-dark text-white border border-dark font-mono text-xs font-bold uppercase tracking-wider hover:bg-brand-primary hover:border-brand-primary active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)]"
           >
             <FileText strokeWidth={2} className="w-4 h-4" aria-hidden="true" />
-            Resume PDF
+            {ui.nav.resumePdf}
           </a>
+          <LangToggle isKm={isKm} onToggle={toggleLang} ariaLabel={ui.nav.langToggleAria} />
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
@@ -116,14 +130,15 @@ export default function NavBar() {
             className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-md bg-dark text-white font-mono text-xs font-bold uppercase active:scale-[0.96] transition-[transform,background-color] duration-150 ease-[var(--ease-out)]"
           >
             <FileText strokeWidth={2} className="w-3.5 h-3.5" aria-hidden="true" />
-            Resume
+            {ui.nav.resumeShort}
           </a>
+          <LangToggle isKm={isKm} onToggle={toggleLang} ariaLabel={ui.nav.langToggleAria} className="min-h-[44px]" />
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? ui.nav.closeMenu : ui.nav.openMenu}
             className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light text-ink border border-border hover:border-dark active:scale-[0.96] transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] cursor-pointer"
           >
             <span className="relative inline-flex w-5 h-5 items-center justify-center" aria-hidden="true">

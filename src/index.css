@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Space Grotesk', 'Kantumruy Pro', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Kantumruy Pro', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Kantumruy Pro', ui-monospace, SFMono-Regular, monospace;
 
   /* 01. AWS Industrial Palette */
-  --color-brand-primary: #C4511B;
-  --color-brand-primary-hover: #A34114;
+  --color-brand-primary: #B04412;
+  --color-brand-primary-hover: #94370D;
   --color-brand-accent: #F97316;
   --color-dark: #111827;
   --color-light: #F8FAFC;
@@ -54,6 +54,24 @@ p,
 li,
 dd {
   text-wrap: pretty;
+}
+
+/* Khmer typography adjustments when lang="km" */
+html[lang='km'] body {
+  line-height: 1.75;
+}
+
+html[lang='km'] h1,
+html[lang='km'] h2,
+html[lang='km'] h3,
+html[lang='km'] h4 {
+  line-height: 1.25;
+}
+
+html[lang='km'] .uppercase,
+html[lang='km'] [class*='tracking-'] {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 /* WCAG 2.2 AA visible focus ring & zero 300ms tap delay */

@@ -1,9 +1,15 @@
 import { Award, BookOpen, ExternalLink, GraduationCap } from 'lucide-react';
-import { aboutProfile, additionalCoursework, awsAcademyBadges } from '../data/portfolioData';
+import { getAboutProfile, getAdditionalCoursework, awsAcademyBadges } from '../data/portfolioData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getUi } from '../data/uiStrings';
 import ImageWithSkeleton from './ImageWithSkeleton';
 import { useInViewOnce } from '../hooks/useInViewOnce';
 
 export default function About() {
+  const { lang } = useLanguage();
+  const ui = getUi(lang);
+  const aboutProfile = getAboutProfile(lang);
+  const additionalCoursework = getAdditionalCoursework(lang);
   const [gridRef, visible] = useInViewOnce();
 
   return (
@@ -11,13 +17,13 @@ export default function About() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
         <div className="space-y-3 max-w-2xl">
           <span className="inline-block px-3 py-1 rounded-md bg-brand-accent text-ink font-mono text-xs font-bold uppercase tracking-wider">
-            03 / About
+            {ui.about.kicker}
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Background and cloud credentials
+            {ui.about.heading}
           </h2>
           <p className="text-base text-border font-medium leading-relaxed">
-            Degree coursework at AUPP paired with AWS Academy labs and networking fundamentals.
+            {ui.about.lead}
           </p>
         </div>
 
@@ -27,10 +33,10 @@ export default function About() {
             <div className="industrial-card reveal-card p-6 space-y-4" data-visible={visible}>
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-primary">
-                  Profile
+                  {ui.about.profileLabel}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-md bg-light border border-border font-mono text-xs font-bold text-ink">
-                  AUPP · Class of 2027
+                  {ui.about.classBadge}
                 </span>
               </div>
               {aboutProfile.paragraphs.map((paragraph) => (
@@ -47,7 +53,7 @@ export default function About() {
                 </span>
                 <div className="space-y-1">
                   <p className="font-mono text-xs font-bold uppercase text-ink-subtle">
-                    Education · {aboutProfile.education.graduation}
+                    {ui.about.eduLabel} · {aboutProfile.education.graduation}
                   </p>
                   <h3 className="font-display text-xl font-bold text-ink">
                     {aboutProfile.education.institution}
@@ -80,13 +86,13 @@ export default function About() {
                 </span>
                 <div>
                   <p className="font-mono text-xs font-bold uppercase text-brand-primary">
-                    Credly records
+                    {ui.about.credlyLabel}
                   </p>
                   <h3 className="font-display text-xl font-bold text-ink">
-                    AWS Academy lab badges
+                    {ui.about.credlyHeading}
                   </h3>
                   <p className="text-xs sm:text-sm text-ink-muted mt-1">
-                    Select any badge to open the public Credly verification page.
+                    {ui.about.credlySub}
                   </p>
                 </div>
               </div>
@@ -111,7 +117,7 @@ export default function About() {
                       {badge.name}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-brand-primary group-hover:text-ink">
-                      Verify
+                      {ui.about.verify}
                       <ExternalLink
                         strokeWidth={2}
                         className="w-3 h-3 arrow-nudge-ne"
@@ -127,7 +133,7 @@ export default function About() {
               <div className="flex items-center gap-2">
                 <BookOpen strokeWidth={1.75} className="w-4 h-4 text-brand-primary" aria-hidden="true" />
                 <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-ink">
-                  Additional coursework and workshops
+                  {ui.about.extraHeading}
                 </h3>
               </div>
 

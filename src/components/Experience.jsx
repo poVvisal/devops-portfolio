@@ -1,21 +1,26 @@
 import { Briefcase, Calendar } from 'lucide-react';
-import { earlierRoles, primaryExperience } from '../data/portfolioData';
+import { getExperience } from '../data/portfolioData';
 import { useInViewOnce } from '../hooks/useInViewOnce';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getUi } from '../data/uiStrings';
 
 export default function Experience() {
+  const { lang } = useLanguage();
+  const ui = getUi(lang);
+  const { primary: primaryExperience, earlier: earlierRoles } = getExperience(lang);
   const [listRef, visible] = useInViewOnce();
   return (
     <section id="experience" className="zigzag-subtle border-b border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
         <div className="space-y-3 max-w-2xl">
           <span className="inline-block px-3 py-1 rounded-md bg-dark text-brand-accent font-mono text-xs font-bold uppercase tracking-wider">
-            04 / Experience
+            {ui.experience.kicker}
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-            Work experience
+            {ui.experience.heading}
           </h2>
           <p className="text-base text-ink-muted font-medium leading-relaxed">
-            Production ICT internship plus earlier part-time work in Phnom Penh.
+            {ui.experience.lead}
           </p>
         </div>
 
@@ -73,7 +78,7 @@ export default function Experience() {
           className="industrial-card-flat reveal-card reveal-delay-1 p-5 sm:p-6 space-y-3"
         >
           <p className="font-mono text-xs font-bold uppercase tracking-wider text-ink-subtle">
-            Earlier roles
+            {ui.experience.earlierHeading}
           </p>
           <ul className="divide-y divide-border">
             {earlierRoles.map((item) => (
