@@ -5,11 +5,20 @@ import { contactInfo, getSiteMeta } from '../data/portfolioData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getUi } from '../data/uiStrings';
 
-export default function ContactFooter() {
+export default function ContactFooter({ isProjectDetail = false, onNavigate }) {
   const { lang } = useLanguage();
   const ui = getUi(lang);
   const siteMeta = getSiteMeta(lang);
   const [copied, setCopied] = useState(false);
+
+  const handleFooterNav = (event, href) => {
+    if (!isProjectDetail || !onNavigate) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate(href);
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -168,19 +177,39 @@ export default function ContactFooter() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 font-mono text-xs font-semibold">
-            <a href="#systems" className="text-border hover:text-brand-accent transition-colors">
+            <a
+              href={isProjectDetail ? '/#systems' : '#systems'}
+              onClick={(e) => handleFooterNav(e, '/#systems')}
+              className="text-border hover:text-brand-accent transition-colors"
+            >
               {ui.nav.systems}
             </a>
-            <a href="#stack" className="text-border hover:text-brand-accent transition-colors">
+            <a
+              href={isProjectDetail ? '/#stack' : '#stack'}
+              onClick={(e) => handleFooterNav(e, '/#stack')}
+              className="text-border hover:text-brand-accent transition-colors"
+            >
               {ui.nav.stack}
             </a>
-            <a href="#about" className="text-border hover:text-brand-accent transition-colors">
+            <a
+              href={isProjectDetail ? '/#about' : '#about'}
+              onClick={(e) => handleFooterNav(e, '/#about')}
+              className="text-border hover:text-brand-accent transition-colors"
+            >
               {ui.nav.about}
             </a>
-            <a href="#experience" className="text-border hover:text-brand-accent transition-colors">
+            <a
+              href={isProjectDetail ? '/#experience' : '#experience'}
+              onClick={(e) => handleFooterNav(e, '/#experience')}
+              className="text-border hover:text-brand-accent transition-colors"
+            >
               {ui.nav.experience}
             </a>
-            <a href="#top" className="text-brand-accent hover:text-white transition-colors">
+            <a
+              href={isProjectDetail ? '/' : '#top'}
+              onClick={(e) => handleFooterNav(e, '/')}
+              className="text-brand-accent hover:text-white transition-colors"
+            >
               {ui.contact.top}
             </a>
           </div>

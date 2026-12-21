@@ -1,15 +1,24 @@
 const PROJECTS_EN = [
   {
     id: 'expresshub',
+    slug: 'expresshub',
     index: '01',
+    shortTitle: 'ExpressHub',
     title: 'ExpressHub: DevSecOps and Terraform platform',
     status: 'Public repo',
     statusTone: 'success',
+    categories: ['Cloud Infra', 'DevSecOps'],
     domain: 'AWS · Terraform · Jenkins · Observability',
     repoUrl: 'https://github.com/poVvisal/ExpressHub',
     diagramId: 'expresshub',
+    cardBullets: [
+      'Automates AWS network and server setup from code—no manual console clicks.',
+      'Scans code and containers automatically, blocking risky builds before release.',
+      'Tracks server uptime and container health on live monitoring dashboards.',
+    ],
+    cardTags: ['AWS', 'Terraform', 'Jenkins', 'Grafana'],
     summary:
-      'AWS deployment pipeline built with modular Terraform, S3 remote state locking in DynamoDB, Jenkins quality gates, and Prometheus/Grafana host monitoring.',
+      'An automated AWS deployment platform that builds cloud infrastructure from code, blocks insecure releases before they ship, and monitors live server health.',
     tags: [
       'Terraform',
       'AWS EC2',
@@ -83,15 +92,24 @@ const PROJECTS_EN = [
   },
   {
     id: 'supply-chain-gate',
+    slug: 'supply-chain-gate',
     index: '02',
+    shortTitle: 'Zero-Trust Supply Chain Gate',
     title: 'Zero-Trust Supply Chain Gate',
     status: 'Public repo',
     statusTone: 'success',
+    categories: ['Security', 'Kubernetes'],
     domain: 'K3s · Kyverno · Trivy · Admission Control',
     repoUrl: 'https://github.com/poVvisal/zero-trust-supply-chain',
     diagramId: 'supply-chain',
+    cardBullets: [
+      'Scans software packages during build and stops critical security flaws early.',
+      'Enforces cluster rules that reject unverified or unsafe apps—even manual deploys.',
+      'Pins exact verified builds so nothing can be swapped between test and live.',
+    ],
+    cardTags: ['K3s', 'Kyverno', 'Trivy', 'GitHub Actions'],
     summary:
-      'Build-time CVE scanning and K3s admission rules that block unsigned, floating-tag, or high-severity container images before Kubernetes schedules a pod.',
+      'A two-layer container security gate that scans software during builds and blocks unverified or high-risk images at the Kubernetes cluster boundary.',
     tags: ['K3s', 'Kyverno', 'Trivy', 'GitHub Actions', 'Docker'],
     architecture: {
       overview:
@@ -143,16 +161,25 @@ const PROJECTS_EN = [
   },
   {
     id: 'loan-prediction',
+    slug: 'loan-prediction',
     index: '03',
+    shortTitle: 'Loan Approval Predictor',
     title: 'Loan Approval Predictor: FastAPI & Stacking ML',
     status: 'Public repo',
     statusTone: 'success',
+    categories: ['AI / ML', 'Full-Stack'],
     domain: 'FastAPI · scikit-learn · Vercel · Render',
     repoUrl: 'https://github.com/poVvisal/loan-approval-predict',
     liveUrl: 'https://loan-predict.visalpov.cv/',
     diagramId: 'loan-prediction',
+    cardBullets: [
+      'Live web app that scores single or batch loan applications in seconds.',
+      'Combines four machine-learning models for 98.1% test accuracy.',
+      'Protected API with rate limits, strict validation, and smooth wake-up handling.',
+    ],
+    cardTags: ['FastAPI', 'Python', 'scikit-learn', 'Vite'],
     summary:
-      'Decoupled ML inference web app pairing a Vite frontend on Vercel with a FastAPI service on Render that serves a 4-model stacking ensemble (Random Forest, Gradient Boosting, Decision Tree, and Logistic Regression meta-classifier).',
+      'A live credit-scoring web app pairing a fast edge frontend with a guarded Python API running a 4-model machine-learning ensemble.',
     tags: [
       'FastAPI',
       'scikit-learn',
@@ -218,80 +245,29 @@ const PROJECTS_EN = [
       },
     ],
   },
-  {
-    id: 'ai-sre-lab',
-    index: '04',
-    title: 'AI SRE Triage Agent on K3s',
-    status: 'Read-only lab',
-    statusTone: 'neutral',
-    domain: 'K3s · Python · RBAC · Incident Triage',
-    repoUrl: null,
-    diagramId: 'ai-sre',
-    summary:
-      'Local K3s diagnostics lab written in Python. A read-only watcher captures CrashLoopBackOff, OOMKilled, and probe failures, pulls bounded pod logs, and drafts triage notes for manual review.',
-    tags: ['K3s', 'Kubernetes', 'Python', 'RBAC', 'LLM Triage'],
-    architecture: {
-      overview:
-        'A Python watcher connects to a local K3s sandbox through a ServiceAccount limited to get, list, and watch verbs. When a pod hits a failure state, the script pulls recent events and a short tail of container logs. It sends that context to an LLM step that prints likely causes and suggested kubectl checks for a human operator.',
-      steps: [
-        { code: '01', label: 'Watch', detail: 'Python client listens for CrashLoopBackOff, OOMKilled, and probe failures.' },
-        { code: '02', label: 'Collect', detail: 'Script fetches the pod spec, recent events, and a bounded container log tail.' },
-        { code: '03', label: 'Triage', detail: 'Failure context passes into a structured prompt to summarize likely root causes.' },
-        { code: '04', label: 'Review', detail: 'Tool outputs a read-only triage report with manual kubectl commands.' },
-      ],
-    },
-    controls: [
-      {
-        title: 'Strict read-only RBAC',
-        scope: 'K3s ServiceAccount',
-        enforcement: 'get / list / watch only',
-        detail:
-          'The watcher has zero create, patch, or delete permissions on pods, deployments, or cluster config.',
-      },
-      {
-        title: 'Manual remediation boundary',
-        scope: 'Triage output',
-        enforcement: 'No auto-writes',
-        detail:
-          'The tool prints root-cause hypotheses and inspection commands only. An engineer checks the evidence and applies any fix by hand.',
-      },
-      {
-        title: 'Failure-scoped log collection',
-        scope: 'Local K3s sandbox',
-        enforcement: 'Bounded context',
-        detail:
-          'Logs and events are fetched only when a failure event fires inside an isolated local cluster, away from production workloads.',
-      },
-    ],
-    tradeoffs: [
-      {
-        id: 'ADR-01',
-        decision: 'Keep the agent strictly read-only',
-        why: 'Letting an LLM mutate a cluster from partial logs carries a large blast radius. Read-only triage speeds up investigation without write risk.',
-        tradeoff: 'An operator still has to verify the diagnosis and edit manifests or memory limits manually.',
-      },
-      {
-        id: 'ADR-02',
-        decision: 'Test failure drills on single-node K3s',
-        why: 'K3s exposes standard Kubernetes APIs and RBAC with low host overhead, so CrashLoopBackOff and OOM drills are repeatable on one machine.',
-        tradeoff: 'A single-node lab cannot reproduce multi-zone network splits or cloud load balancer edge cases.',
-      },
-    ],
-  },
 ];
 
 const PROJECTS_KM = [
   {
     id: 'expresshub',
+    slug: 'expresshub',
     index: '01',
+    shortTitle: 'ExpressHub',
     title: 'ExpressHub៖ ប្រព័ន្ធ DevSecOps និង Terraform',
     status: 'កូដសាធារណៈ',
     statusTone: 'success',
+    categories: ['ហេដ្ឋារចនាសម្ព័ន្ធ Cloud', 'DevSecOps'],
     domain: 'AWS · Terraform · Jenkins · Observability',
     repoUrl: 'https://github.com/poVvisal/ExpressHub',
     diagramId: 'expresshub',
+    cardBullets: [
+      'បង្កើតបណ្តាញ និងម៉ាស៊ីន AWS ដោយស្វ័យប្រវត្តិតាមកូដ មិនចាំបាច់ចុចកែដៃ។',
+      'ស្កេនកូដ និង Container ស្វ័យប្រវត្តិ ដើម្បីរារាំងកូដមានហានិភ័យមុនដាក់ប្រើ។',
+      'តាមដានស្ថានភាពម៉ាស៊ីន និង Container ផ្ទាល់លើផ្ទាំង Dashboard។',
+    ],
+    cardTags: ['AWS', 'Terraform', 'Jenkins', 'Grafana'],
     summary:
-      'ប្រព័ន្ធដាក់ពង្រាយលើ AWS ដោយប្រើ Terraform ជាម៉ូឌុល ការរក្សាទុក S3 Remote State ជាមួយ DynamoDB Lock ការត្រួតពិនិត្យគុណភាពក្នុង Jenkins និងការតាមដានដោយ Prometheus/Grafana។',
+      'ប្រព័ន្ធដាក់ពង្រាយ AWS ស្វ័យប្រវត្តិដែលបង្កើតហេដ្ឋារចនាសម្ព័ន្ធតាមកូដ រារាំង Build មិនមានសុវត្ថិភាព និងតាមដានសុខភាពម៉ាស៊ីនផ្ទាល់។',
     tags: [
       'Terraform',
       'AWS EC2',
@@ -365,15 +341,24 @@ const PROJECTS_KM = [
   },
   {
     id: 'supply-chain-gate',
+    slug: 'supply-chain-gate',
     index: '02',
+    shortTitle: 'Zero-Trust Supply Chain Gate',
     title: 'Zero-Trust Supply Chain Gate',
     status: 'កូដសាធារណៈ',
     statusTone: 'success',
+    categories: ['សុវត្ថិភាព', 'Kubernetes'],
     domain: 'K3s · Kyverno · Trivy · Admission Control',
     repoUrl: 'https://github.com/poVvisal/zero-trust-supply-chain',
     diagramId: 'supply-chain',
+    cardBullets: [
+      'ស្កេនរកចន្លោះប្រហោងធ្ងន់ធ្ងរពេល Build ហើយបញ្ឈប់ភ្លាមមុនដាក់ប្រើ។',
+      'អនុវត្តច្បាប់ក្នុង Cluster ដើម្បីបដិសេធកម្មវិធីមិនទាន់ផ្ទៀងផ្ទាត់ ទោះដាក់ដោយដៃក៏ដោយ។',
+      'ភ្ជាប់កំណែ Build ថេរ ដើម្បីធានាថាមិនមានការប្តូរឯកសារមុនពេលដំណើរការ។',
+    ],
+    cardTags: ['K3s', 'Kyverno', 'Trivy', 'GitHub Actions'],
     summary:
-      'ការស្កេនរកចន្លោះប្រហោង CVE ពេល Build និងច្បាប់ K3s Admission ដើម្បីរារាំង Image ដែលគ្មានហត្ថលេខា ប្រើ Tag :latest ឬមាន CVE កម្រិតខ្ពស់មុនពេល Kubernetes បើក Pod។',
+      'ប្រព័ន្ធការពារ Container ពីរជាន់ដែលស្កេនរកចន្លោះប្រហោងពេល Build និងរារាំង Image មិនមានសុវត្ថិភាពនៅព្រំដែន Kubernetes Cluster។',
     tags: ['K3s', 'Kyverno', 'Trivy', 'GitHub Actions', 'Docker'],
     architecture: {
       overview:
@@ -381,7 +366,7 @@ const PROJECTS_KM = [
       steps: [
         { code: '01', label: 'ការ Build', detail: 'GitHub Actions បង្កើត Docker Image និងកត់ត្រា Digest ដែលមិនអាចកែប្រែបាន។' },
         { code: '02', label: 'ការស្កេន', detail: 'Trivy ស្កេនឯកសារកូដ និងស្រទាប់ Image រក CVE កម្រិត High ឬ Critical។' },
-        { code: '03', label: 'ការផ្សព្វផ្សាយ', detail: 'ឯកសារ OCI ដែលឆ្លងកាត់ការស្កេនត្រូវបានផ្ញើទៅ Container Registry។' },
+        { code: '03', label: 'ការផ្សព្វផ្ទាយ', detail: 'ឯកសារ OCI ដែលឆ្លងកាត់ការស្កេនត្រូវបានផ្ញើទៅ Container Registry។' },
         { code: '04', label: 'ការអនុញ្ញាតចូល', detail: 'Kyverno ClusterPolicies ពិនិត្យ Image Digest និងច្បាប់ Non-Root នៅ K3s API Server។' },
       ],
     },
@@ -425,16 +410,25 @@ const PROJECTS_KM = [
   },
   {
     id: 'loan-prediction',
+    slug: 'loan-prediction',
     index: '03',
+    shortTitle: 'Loan Approval Predictor',
     title: 'Loan Approval Predictor៖ FastAPI និង Stacking ML',
     status: 'កូដសាធារណៈ',
     statusTone: 'success',
+    categories: ['AI / ML', 'Full-Stack'],
     domain: 'FastAPI · scikit-learn · Vercel · Render',
     repoUrl: 'https://github.com/poVvisal/loan-approval-predict',
     liveUrl: 'https://loan-predict.visalpov.cv/',
     diagramId: 'loan-prediction',
+    cardBullets: [
+      'កម្មវិធីវេបផ្ទាល់ដែលវាយតម្លៃសំណើឥណទានទោល ឬជាបាច់ក្នុងប៉ុន្មានវិនាទី។',
+      'រួមបញ្ចូលម៉ូដែល Machine Learning ៤ ដើម្បីទទួលបានភាពត្រឹមត្រូវ 98.1%។',
+      'API មានការការពារ Rate Limit ការផ្ទៀងផ្ទាត់ទិន្នន័យ និងដាស់ម៉ាស៊ីនដោយរលូន។',
+    ],
+    cardTags: ['FastAPI', 'Python', 'scikit-learn', 'Vite'],
     summary:
-      'កម្មវិធីវាយតម្លៃឥណទានដែលបំបែក Frontend (Vite លើ Vercel) និង Backend (FastAPI លើ Render) ដោយប្រើម៉ូដែល Stacking 4 រួមមាន Random Forest, Gradient Boosting, Decision Tree និង Logistic Regression។',
+      'កម្មវិធីវាយតម្លៃឥណទានផ្ទាល់ដែលភ្ជាប់ Frontend លឿនជាមួយ Python API មានការការពារ និងម៉ូដែល Machine Learning ៤ រួមគ្នា។',
     tags: [
       'FastAPI',
       'scikit-learn',
@@ -500,97 +494,42 @@ const PROJECTS_KM = [
       },
     ],
   },
-  {
-    id: 'ai-sre-lab',
-    index: '04',
-    title: 'AI SRE Triage Agent លើ K3s',
-    status: 'ឡាប Read-Only',
-    statusTone: 'neutral',
-    domain: 'K3s · Python · RBAC · Incident Triage',
-    repoUrl: null,
-    diagramId: 'ai-sre',
-    summary:
-      'ឡាបវិភាគបញ្ហា K3s សរសេរដោយ Python។ កម្មវិធីតាមដានបែប Read-Only ចាប់យកបញ្ហា CrashLoopBackOff, OOMKilled និង Probe មិនដំណើរការ រួចទាញយក Log មានកំណត់ និងសង្ខេបរបាយការណ៍វិភាគសម្រាប់វិស្វករពិនិត្យ។',
-    tags: ['K3s', 'Kubernetes', 'Python', 'RBAC', 'LLM Triage'],
-    architecture: {
-      overview:
-        'កម្មវិធី Python ភ្ជាប់ទៅ K3s Sandbox តាម ServiceAccount ដែលមានសិទ្ធិត្រឹម get, list និង watch ប៉ុណ្ណោះ។ ពេល Pod មានបញ្ហា ស្គ្រីបទាញយក Event ថ្មីៗ និង Log ខ្លីៗ រួចបញ្ជូនទៅ LLM ដើម្បីបង្ហាញមូលហេតុដែលអាចកើតមាន និងពាក្យបញ្ជា kubectl សម្រាប់វិស្វករត្រួតពិនិត្យ។',
-      steps: [
-        { code: '01', label: 'ការតាមដាន', detail: 'កម្មវិធី Python តាមដានបញ្ហា CrashLoopBackOff, OOMKilled និង Probe បរាជ័យ។' },
-        { code: '02', label: 'ការប្រមូលទិន្នន័យ', detail: 'ស្គ្រីបទាញយក Pod Spec, Event ថ្មីៗ និង Log ខ្លីមានកំណត់របស់ Container។' },
-        { code: '03', label: 'ការវិភាគបញ្ហា', detail: 'ទិន្នន័យបញ្ហាត្រូវបញ្ជូនទៅ Prompt មានរចនាសម្ព័ន្ធ ដើម្បីសង្ខេបមូលហេតុដែលអាចកើតមាន។' },
-        { code: '04', label: 'ការពិនិត្យដោយវិស្វករ', detail: 'បង្ហាញរបាយការណ៍វិភាគបែប Read-Only ជាមួយពាក្យបញ្ជា kubectl សម្រាប់ពិនិត្យដៃ។' },
-      ],
-    },
-    controls: [
-      {
-        title: 'សិទ្ធិ RBAC បែប Read-Only តឹងរ៉ឹង',
-        scope: 'K3s ServiceAccount',
-        enforcement: 'ត្រឹម get / list / watch',
-        detail:
-          'កម្មវិធីតាមដានគ្មានសិទ្ធិ create, patch ឬ delete លើ Pod, Deployment ឬការកំណត់ Cluster ទេ។',
-      },
-      {
-        title: 'ការកែតម្រូវដោយវិស្វករផ្ទាល់',
-        scope: 'Triage output',
-        enforcement: 'មិនកែដោយស្វ័យប្រវត្តិ',
-        detail:
-          'ឧបករណ៍បង្ហាញតែការសន្និដ្ឋានមូលហេតុ និងពាក្យបញ្ជាត្រួតពិនិត្យប៉ុណ្ណោះ។ វិស្វករជាអ្នកផ្ទៀងផ្ទាត់ និងកែដោយផ្ទាល់។',
-      },
-      {
-        title: 'ការទាញ Log តាមព្រឹត្តិការណ៍បញ្ហា',
-        scope: 'Local K3s sandbox',
-        enforcement: 'ទិន្នន័យមានកំណត់',
-        detail:
-          'ទាញយក Log និង Event តែពេលមានបញ្ហាកើតឡើងក្នុង Cluster ឡាបដាច់ដោយឡែក មិនប៉ះពាល់ប្រព័ន្ធ Production ទេ។',
-      },
-    ],
-    tradeoffs: [
-      {
-        id: 'ADR-01',
-        decision: 'កំណត់ឱ្យ Agent ប្រើបានតែ Read-Only',
-        why: 'ការឱ្យ LLM កែប្រែ Cluster ដោយផ្អែកលើ Log មិនពេញលេញមានហានិភ័យខ្ពស់។ ការវិភាគបែប Read-Only ជួយស្វែងរកបញ្ហាលឿនដោយសុវត្ថិភាព។',
-        tradeoff: 'វិស្វករនៅតែត្រូវផ្ទៀងផ្ទាត់ការវិភាគ និងកែ Manifest ឬដែនកំណត់ Memory ដោយដៃ។',
-      },
-      {
-        id: 'ADR-02',
-        decision: 'សាកល្បងលំហាត់បញ្ហាលើ K3s មួយ Node',
-        why: 'K3s ផ្តល់ API និង RBAC ស្តង់ដារ Kubernetes ដោយប្រើធនធានតិច ធ្វើឱ្យការសាកល្បង CrashLoopBackOff និង OOM ងាយស្រួលធ្វើម្តងទៀតលើម៉ាស៊ីនតែមួយ។',
-        tradeoff: 'ឡាបមួយ Node មិនអាចសាកល្បងបញ្ហាបណ្តាញឆ្លង Zone ឬ Cloud Load Balancer បានទេ។',
-      },
-    ],
-  },
 ];
 
 export function getDevopsProjects(lang) {
   return lang === 'km' ? PROJECTS_KM : PROJECTS_EN;
 }
 
+export function getProjectBySlug(slug, lang) {
+  const list = getDevopsProjects(lang);
+  return list.find((p) => p.slug === slug) || null;
+}
+
 const SUB_SYSTEMS_BY_LANG = {
   en: [
     {
       id: 'lemme-grab-dat',
-      badge: 'Sub-system · Browser extension',
+      badge: 'Browser extension',
       meta: 'Chrome · Edge · Firefox (140+) · Manifest V3',
       title: 'lemme-grab-dat: Telegram WebK Media Downloader',
       summary:
         'Chrome, Edge, and Firefox extension for downloading restricted and unrestricted media on Telegram WebK via the media viewer, right-click menu, or batch selection.',
       repoUrl: 'https://github.com/poVvisal/lemme-grab-dat',
       releasesUrl: 'https://github.com/poVvisal/lemme-grab-dat/releases/latest',
-      tags: ['Manifest V3', 'Chrome / Edge', 'Firefox', 'Telegram WebK', 'GitHub Releases'],
+      tags: ['Manifest V3', 'Chrome / Edge', 'Firefox', 'Telegram WebK'],
     },
   ],
   km: [
     {
       id: 'lemme-grab-dat',
-      badge: 'ប្រព័ន្ធរង · ផ្នែកបន្ថែម Browser',
+      badge: 'ផ្នែកបន្ថែម Browser',
       meta: 'Chrome · Edge · Firefox (140+) · Manifest V3',
       title: 'lemme-grab-dat៖ កម្មវិធីទាញយកមេឌៀ Telegram WebK',
       summary:
         'ផ្នែកបន្ថែមសម្រាប់ Chrome, Edge និង Firefox ដើម្បីទាញយកមេឌៀទាំងមានកំណត់សិទ្ធិ និងធម្មតាលើ Telegram WebK តាមរយៈផ្ទាំងមើលមេឌៀ ម៉ឺនុយចុចកណ្តុរស្តាំ ឬការជ្រើសរើសទាញយកច្រើនដំណាលគ្នា។',
       repoUrl: 'https://github.com/poVvisal/lemme-grab-dat',
       releasesUrl: 'https://github.com/poVvisal/lemme-grab-dat/releases/latest',
-      tags: ['Manifest V3', 'Chrome / Edge', 'Firefox', 'Telegram WebK', 'GitHub Releases'],
+      tags: ['Manifest V3', 'Chrome / Edge', 'Firefox', 'Telegram WebK'],
     },
   ],
 };

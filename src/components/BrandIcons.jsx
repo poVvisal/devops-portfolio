@@ -23,3 +23,27 @@ export function LinkedInIcon({ className = 'w-4 h-4' }) {
     </svg>
   );
 }
+
+export function FigmaIcon({ className = 'w-5 h-5' }) {
+  return (
+    <svg viewBox="0 0 38 57" className={className} aria-hidden="true">
+      <path fill="#1ABCFE" d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" />
+      <path fill="#0ACF83" d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" />
+      <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" />
+      <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" />
+      <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" />
+    </svg>
+  );
+}
+
+export function TelegramIcon({ className = 'w-5 h-5' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="#26A5E4" />
+      <path
+        fill="#FFFFFF"
+        d="M17.34 7.26c.15-.65-.24-.91-.67-.75L5.85 10.69c-.74.29-.73.71-.13.9l2.77.86 6.43-4.06c.3-.18.58-.08.35.12l-5.21 4.7-.2 2.91c.29 0 .42-.13.58-.29l1.39-1.35 2.89 2.13c.53.29.91.14 1.04-.49l1.58-8.85Z"
+      />
+    </svg>
+  );
+}

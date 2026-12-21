@@ -20,12 +20,24 @@ function LangToggle({ isKm, onToggle, ariaLabel, className = '' }) {
   );
 }
 
-export default function NavBar() {
+export default function NavBar({ isProjectDetail = false, onNavigate }) {
   const { lang, isKm, toggleLang } = useLanguage();
   const ui = getUi(lang);
-  const NAV_ITEMS = NAV_IDS.map((id) => ({ id, label: ui.nav[id], href: `#${id}` }));
+  const NAV_ITEMS = NAV_IDS.map((id) => ({ id, label: ui.nav[id], href: `/#${id}` }));
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
+  const currentActiveId = isProjectDetail ? 'systems' : activeId;
+
+  const handleAnchorClick = (event, href) => {
+    if (!onNavigate) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    if (isProjectDetail) {
+      event.preventDefault();
+      onNavigate(href);
+    }
+  };
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -37,6 +49,7 @@ export default function NavBar() {
   }, [menuOpen]);
 
   useEffect(() => {
+    if (isProjectDetail) return undefined;
     if (typeof IntersectionObserver === 'undefined') return undefined;
     const sections = NAV_IDS.map((id) => document.getElementById(id)).filter(Boolean);
     if (sections.length === 0) return undefined;
@@ -64,13 +77,14 @@ export default function NavBar() {
 
     for (const section of sections) observer.observe(section);
     return () => observer.disconnect();
-  }, []);
+  }, [isProjectDetail]);
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a
-          href="#top"
+          href={isProjectDetail ? '/' : '#top'}
+          onClick={(e) => handleAnchorClick(e, '/')}
           className="inline-flex items-center gap-3 group"
           aria-label={ui.nav.homeAria}
         >
@@ -88,11 +102,12 @@ export default function NavBar() {
 
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1.5">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
+            const isActive = currentActiveId === item.id;
             return (
               <a
                 key={item.href}
-                href={item.href}
+                href={isProjectDetail ? item.href : `#${item.id}`}
+                onClick={(e) => handleAnchorClick(e, item.href)}
                 aria-current={isActive ? 'location' : undefined}
                 className={`relative inline-flex items-center min-h-[40px] px-3 rounded-md text-sm font-semibold transition-colors ${
                   isActive
@@ -168,14 +183,17 @@ export default function NavBar() {
             }`}
           >
             {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive = currentActiveId === item.id;
               return (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={isProjectDetail ? item.href : `#${item.id}`}
                   aria-current={isActive ? 'location' : undefined}
                   tabIndex={menuOpen ? 0 : -1}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => {
+                    setMenuOpen(false);
+                    handleAnchorClick(e, item.href);
+                  }}
                   className={`flex items-center justify-between min-h-[44px] px-3.5 rounded-md text-base font-semibold border active:scale-[0.96] transition-[transform,border-color,color,background-color] duration-150 ease-[var(--ease-out)] ${
                     isActive
                       ? 'bg-[#FFF7ED] text-brand-primary border-[#FDBA74]'
