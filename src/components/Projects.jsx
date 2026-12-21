@@ -159,23 +159,32 @@ export default function Projects({ onOpenCamboLink, onNavigate }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* CamboLink UX Case Study */}
             <article className="industrial-card p-5 flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                    <span className="px-2 py-0.5 rounded-md bg-[#FFF7ED] text-[#9A3412] border border-[#FDBA74] font-mono text-[11px] font-bold uppercase">
-                      {ui.systems.uxBadge}
-                    </span>
-                    <span className="font-mono text-xs text-ink-subtle">
-                      Figma · Mobile UX · WCAG AA
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light border border-border shrink-0">
-                    <FigmaIcon className="w-4 h-5" />
+              <div className="space-y-3">
+                <div className="flex items-start gap-3.5">
+                  <span className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white border border-border shadow-xs p-1.5 shrink-0">
+                    <img
+                      src="https://cambolink21express.com/favicon.ico"
+                      alt="CamboLink21 icon"
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      className="w-9 h-9 object-contain"
+                    />
                   </span>
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-2 py-0.5 rounded-md bg-[#FFF7ED] text-[#9A3412] border border-[#FDBA74] font-mono text-[11px] font-bold uppercase">
+                        {ui.systems.uxBadge}
+                      </span>
+                      <span className="font-mono text-xs text-ink-subtle">
+                        Figma · Mobile UX · WCAG AA
+                      </span>
+                    </div>
+                    <h4 className="font-display text-lg font-bold text-ink leading-snug">
+                      {camboLinkCaseStudy.title}
+                    </h4>
+                  </div>
                 </div>
-                <h4 className="font-display text-lg font-bold text-ink leading-snug">
-                  {camboLinkCaseStudy.title}
-                </h4>
                 <p className="text-sm text-ink-muted leading-relaxed">
                   {camboLinkCaseStudy.shortSummary}
                 </p>
@@ -217,23 +226,33 @@ export default function Projects({ onOpenCamboLink, onNavigate }) {
                 key={sub.id}
                 className="industrial-card p-5 flex flex-col justify-between gap-4"
               >
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                      <span className="px-2 py-0.5 rounded-md bg-dark text-brand-accent font-mono text-[11px] font-bold uppercase">
-                        {sub.badge}
-                      </span>
-                      <span className="font-mono text-xs text-ink-subtle">
-                        {sub.meta}
-                      </span>
-                    </div>
-                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light border border-border shrink-0">
-                      <TelegramIcon className="w-5 h-5" />
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3.5">
+                    <span className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white border border-border shadow-xs p-1 shrink-0">
+                      <img
+                        src="https://github.com/poVvisal/lemme-grab-dat/blob/main/src/icons/icon128.png?raw=true"
+                        alt="lemme-grab-dat extension icon"
+                        width="40"
+                        height="40"
+                        loading="lazy"
+                        className="w-10 h-10 object-contain rounded-lg"
+                      />
                     </span>
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-dark text-brand-accent font-mono text-[11px] font-bold uppercase">
+                          <TelegramIcon className="w-3.5 h-3.5" />
+                          {sub.badge}
+                        </span>
+                        <span className="font-mono text-xs text-ink-subtle">
+                          {sub.meta}
+                        </span>
+                      </div>
+                      <h4 className="font-display text-lg font-bold text-ink leading-snug">
+                        {sub.title}
+                      </h4>
+                    </div>
                   </div>
-                  <h4 className="font-display text-lg font-bold text-ink leading-snug">
-                    {sub.title}
-                  </h4>
                   <p className="text-sm text-ink-muted leading-relaxed">
                     {sub.summary}
                   </p>

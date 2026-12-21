@@ -173,8 +173,7 @@ export function getTechStackDomains(lang) {
 const ABOUT_BY_LANG = {
   en: {
     paragraphs: [
-      'I am in my final year of a B.S. in Digital Infrastructure at the American University of Phnom Penh, majoring in Cloud Infrastructure.',
-      'Most of my work starts from a blank Linux host or an empty AWS account. I write the Terraform modules and lock down IAM and container policies. Each system records its tradeoffs so another engineer can reproduce the setup without guessing.',
+      'Most of my work starts from a blank Linux host or an empty AWS account. I write the Terraform modules, lock down IAM and container policies, and document tradeoffs so another engineer can reproduce the setup without guessing.',
     ],
     education: {
       institution: 'American University of Phnom Penh (AUPP)',
@@ -185,8 +184,7 @@ const ABOUT_BY_LANG = {
   },
   km: {
     paragraphs: [
-      'ខ្ញុំជានិស្សិតឆ្នាំចុងក្រោយថ្នាក់បរិញ្ញាបត្រ Digital Infrastructure ជំនាញ Cloud Infrastructure នៅសាកលវិទ្យាល័យអាមេរិកាំងភ្នំពេញ (AUPP)។',
-      'ការងារភាគច្រើនរបស់ខ្ញុំចាប់ផ្តើមពីម៉ាស៊ីន Linux ទទេ ឬគណនី AWS ថ្មី។ ខ្ញុំសរសេរម៉ូឌុល Terraform និងរឹតបន្តឹងគោលការណ៍ IAM និង Container។ ប្រព័ន្ធនីមួយៗមានកំណត់ត្រាចំណុចពិចារណាច្បាស់លាស់ ដើម្បីឱ្យវិស្វករផ្សេងអាចដំឡើងឡើងវិញបានដោយមិនបាច់ស្មាន។',
+      'ការងារភាគច្រើនរបស់ខ្ញុំចាប់ផ្តើមពីម៉ាស៊ីន Linux ទទេ ឬគណនី AWS ថ្មី។ ខ្ញុំសរសេរម៉ូឌុល Terraform រឹតបន្តឹងគោលការណ៍ IAM និង Container និងកត់ត្រាចំណុចពិចារណាច្បាស់លាស់ ដើម្បីឱ្យវិស្វករផ្សេងអាចដំឡើងឡើងវិញបានដោយមិនបាច់ស្មាន។',
     ],
     education: {
       institution: 'សាកលវិទ្យាល័យអាមេរិកាំងភ្នំពេញ (AUPP)',
@@ -225,12 +223,12 @@ export const awsAcademyBadges = [
   {
     name: 'Data Engineering',
     url: 'https://www.credly.com/badges/537b5b08-b411-48e7-b631-2cb53e60e660/public_url',
-    imgSrc: 'https://images.credly.com/images/727c2754-d727-4e27-a1aa-3de2425ce239/blob',
+    imgSrc: 'https://images.credly.com/images/8a28a66c-151d-4f2d-b021-ca7d3e146437/blob',
   },
   {
     name: 'Machine Learning Foundations',
     url: 'https://www.credly.com/badges/98c8c434-c2be-439d-b96d-85a2e83cc897/public_url',
-    imgSrc: 'https://images.credly.com/images/8a28a66c-151d-4f2d-b021-ca7d3e146437/blob',
+    imgSrc: 'https://images.credly.com/images/727c2754-d727-4e27-a1aa-3de2425ce239/blob',
   },
 ];
 
@@ -260,29 +258,36 @@ const EXPERIENCE_BY_LANG = {
       organization: 'One Fraternity',
       period: 'May 2026 - August 2026',
       badge: 'Technical Internship',
-      summary:
-        'Worked with the ICT engineering team and the Delivery Function to gather operational requirements. Documented process flow diagrams and built reporting dashboards on the company production system.',
+      bullets: [
+        'Gathered operational requirements alongside the ICT engineering team and Delivery Function.',
+        'Mapped and documented internal process flow diagrams for day-to-day operations.',
+        'Built reporting dashboards directly on the company production system.',
+      ],
       highlights: [
-        'Requirements gathering',
-        'Process flow diagrams',
-        'Reporting dashboards',
-        'Production system',
+        'Production Systems',
+        'Reporting Dashboards',
+        'Process Flows',
+        'Cross-Team Specs',
       ],
     },
     earlier: [
       {
         id: 'urban-forage',
+        icon: 'compass',
         role: 'Food Tour Guide',
         organization: 'Urban Forage',
         period: '2023 - Present',
-        summary: 'Lead live food tours in Phnom Penh for international visitors.',
+        summary:
+          'Host live Phnom Penh food tours for international guests, managing group pacing and questions on the fly.',
       },
       {
         id: 'phum-yerng',
+        icon: 'teaching',
         role: 'English Tutor',
         organization: 'Phum Yerng Education Center',
         period: '2022 - 2023',
-        summary: 'Taught English grammar and speaking to a class of 30 high school students.',
+        summary:
+          'Taught English grammar and speaking to a class of 30 high school students, breaking down rules into clear daily practice.',
       },
     ],
   },
@@ -292,29 +297,36 @@ const EXPERIENCE_BY_LANG = {
       organization: 'One Fraternity',
       period: 'ឧសភា 2026 - សីហា 2026',
       badge: 'កម្មសិក្សាបច្ចេកទេស',
-      summary:
-        'ធ្វើការជាមួយក្រុមវិស្វករ ICT និងផ្នែក Delivery Function ដើម្បីប្រមូលតម្រូវការប្រតិបត្តិការ។ រៀបចំឯកសារដ្យាក្រាមលំហូរការងារ និងសាងសង់ផ្ទាំងរបាយការណ៍លើប្រព័ន្ធផលិតកម្មរបស់ក្រុមហ៊ុន។',
+      bullets: [
+        'ប្រមូលតម្រូវការប្រតិបត្តិការរួមជាមួយក្រុមវិស្វករ ICT និងផ្នែក Delivery Function។',
+        'គូស និងរៀបចំឯកសារដ្យាក្រាមលំហូរការងារផ្ទៃក្នុងសម្រាប់ប្រតិបត្តិការប្រចាំថ្ងៃ។',
+        'សាងសង់ផ្ទាំងរបាយការណ៍ផ្ទាល់លើប្រព័ន្ធផលិតកម្មរបស់ក្រុមហ៊ុន។',
+      ],
       highlights: [
-        'ការប្រមូលតម្រូវការ',
-        'ដ្យាក្រាមលំហូរការងារ',
-        'ផ្ទាំងរបាយការណ៍',
         'ប្រព័ន្ធផលិតកម្ម',
+        'ផ្ទាំងរបាយការណ៍',
+        'លំហូរការងារ',
+        'ការប្រមូលតម្រូវការ',
       ],
     },
     earlier: [
       {
         id: 'urban-forage',
+        icon: 'compass',
         role: 'មគ្គុទ្ទេសក៍ទេសចរណ៍ម្ហូបអាហារ',
         organization: 'Urban Forage',
         period: '2023 - បច្ចុប្បន្ន',
-        summary: 'ដឹកនាំដំណើរទេសចរណ៍ម្ហូបអាហារនៅភ្នំពេញសម្រាប់ភ្ញៀវអន្តរជាតិ។',
+        summary:
+          'ដឹកនាំដំណើរទេសចរណ៍ម្ហូបអាហារផ្ទាល់នៅភ្នំពេញសម្រាប់ភ្ញៀវអន្តរជាតិ ដោយគ្រប់គ្រងល្បឿនក្រុម និងឆ្លើយសំណួរភ្លាមៗ។',
       },
       {
         id: 'phum-yerng',
+        icon: 'teaching',
         role: 'គ្រូបង្រៀនភាសាអង់គ្លេស',
         organization: 'Phum Yerng Education Center',
         period: '2022 - 2023',
-        summary: 'បង្រៀនវេយ្យាករណ៍ និងការនិយាយភាសាអង់គ្លេសដល់សិស្សវិទ្យាល័យ 30 នាក់។',
+        summary:
+          'បង្រៀនវេយ្យាករណ៍ និងការនិយាយភាសាអង់គ្លេសដល់សិស្សវិទ្យាល័យ 30 នាក់ ដោយពន្យល់ច្បាប់ឱ្យងាយយល់សម្រាប់ការអនុវត្តប្រចាំថ្ងៃ។',
       },
     ],
   },

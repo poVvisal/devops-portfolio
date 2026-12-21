@@ -68,8 +68,8 @@ export const UI_STRINGS = {
     },
     about: {
       kicker: '03 / About',
-      heading: 'Background and cloud credentials',
-      lead: 'Degree coursework at AUPP paired with AWS Academy labs and networking fundamentals.',
+      heading: 'About me',
+      lead: 'Final-year Cloud Infrastructure student building reproducible AWS, Terraform, and K3s setups from scratch.',
       profileLabel: 'Profile',
       classBadge: 'AUPP · Class of 2027',
       eduLabel: 'Education',
@@ -82,8 +82,8 @@ export const UI_STRINGS = {
     experience: {
       kicker: '04 / Experience',
       heading: 'Work experience',
-      lead: 'Production ICT internship plus earlier part-time work in Phnom Penh.',
-      earlierHeading: 'Earlier roles',
+      lead: 'Production ICT internship in Phnom Penh, alongside client-facing and teaching roles.',
+      earlierHeading: 'Leadership & communication',
     },
     contact: {
       kicker: '05 / Contact',
@@ -175,8 +175,8 @@ export const UI_STRINGS = {
     },
     about: {
       kicker: '03 / អំពីខ្ញុំ',
-      heading: 'ប្រវត្តិសិក្សា និងវិញ្ញាបនបត្រ Cloud',
-      lead: 'ការសិក្សាថ្នាក់បរិញ្ញាបត្រនៅ AUPP រួមជាមួយឡាប AWS Academy និងមូលដ្ឋានគ្រឹះបណ្តាញ។',
+      heading: 'អំពីខ្ញុំ',
+      lead: 'និស្សិតឆ្នាំចុងក្រោយជំនាញ Cloud Infrastructure ដែលសាងសង់ប្រព័ន្ធ AWS, Terraform និង K3s ពីដើមដំបូងឱ្យអាចដំឡើងឡើងវិញបាន។',
       profileLabel: 'ប្រវត្តិសង្ខេប',
       classBadge: 'AUPP · ជំនាន់ 2027',
       eduLabel: 'ការសិក្សា',
@@ -189,8 +189,8 @@ export const UI_STRINGS = {
     experience: {
       kicker: '04 / បទពិសោធន៍',
       heading: 'បទពិសោធន៍ការងារ',
-      lead: 'កម្មសិក្សា ICT លើប្រព័ន្ធផលិតកម្ម រួមជាមួយការងារក្រៅម៉ោងមុនៗនៅភ្នំពេញ។',
-      earlierHeading: 'ការងារមុនៗ',
+      lead: 'កម្មសិក្សា ICT លើប្រព័ន្ធផលិតកម្មនៅភ្នំពេញ រួមជាមួយការងារបម្រើភ្ញៀវ និងការបង្រៀន។',
+      earlierHeading: 'ភាពជាអ្នកដឹកនាំ និងការទំនាក់ទំនង',
     },
     contact: {
       kicker: '05 / ទំនាក់ទំនង',
